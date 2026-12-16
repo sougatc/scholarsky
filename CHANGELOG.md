@@ -3,6 +3,7 @@
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
 ## 3.2 | 16-12-2026 | 12:56 IST (site v1.14.0)
+- **Feedback:** a "Found a bug, a layout problem or have an idea?" guide entry, a Feedback section in Method and a line at the foot of Explore › Start invite bugs, layout or display problems, feature requests and data corrections to help@curios-stuff.org.
 - Fixes from a six-part review (layout, controls, colour, end-to-end, data, search). Full detail in the site changelog entry v1.14.0.
 - **Search:** about 63,000 names (topics, about 34,000 keywords, journals, scholars, institutions, publishers, funders), accent, punctuation, word-order and typo tolerant, grouped by type; live OpenAlex lookup for misses. New: `src/search.js`, `pipeline/build_search.py`, `data/search-core.json`, `data/search-people.json`.
 - **Data:** one-off bulk additions excluded from growth, open access and facts; citations on the same paper set; country lens on papers with a known affiliation; unranked instead of Q4 for inactive journals; keyword false zeros restored; publisher lists from journal papers; cleaner scholar lists (no organisations, placeholders, historical writers or duplicates), refilled towards ten. New: `pipeline/pull4.py`. Facts need a real starting base (rising keywords 1,000 papers a year in 2015 to 2018, fastest-growing topics 200).

@@ -576,3 +576,4 @@ body.railopen #rail{transform:translate(0,-50%);visibility:visible}
 .wf{flex-wrap:wrap}.wf button{white-space:nowrap;padding:0 6px;min-width:0}
 @media(max-width:1180px){#state{flex-wrap:wrap;width:auto}}
 @media(max-width:1000px){body:has(#search:focus) #railbtn{opacity:0;visibility:hidden;pointer-events:none}}
+.dfoot a[href^="mailto:"]{white-space:nowrap}

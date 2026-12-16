@@ -231,4 +231,4 @@ See [CITATION.cff](CITATION.cff), or:
 
 ## Contact
 
-Curated by Sougat Chakraborty for [curios-stuff.org](https://curios-stuff.org). Corrections, opt-outs and questions: **help@curios-stuff.org**. Issues and pull requests are welcome.
+Curated by Sougat Chakraborty for [curios-stuff.org](https://curios-stuff.org). Bugs, layout or display problems, feature requests, data corrections, opt-outs and questions: **help@curios-stuff.org** (please include your device, browser and a shared link where you can). GitHub issues and pull requests are welcome too.
