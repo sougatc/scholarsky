@@ -7,9 +7,10 @@ ScholarSky shows a deliberate slice of [OpenAlex](https://openalex.org). This pa
 - **Scope:** the social sciences and humanities as OpenAlex defines them: 1,523 topics and 58 subjects. The Universe view shows the rest of research at domain, field and subject level only.
 - **Years:** paper counts run from 2000 to 2025. Journals, publishers, scholars, institutions, funders and lenses cover 2015 to 2025. The latest year can still be filling in.
 - **Journals, scholars and institutions:** the 10 with the most papers in each topic and subject. These are short lists, not complete ones, so many active people and venues are not shown.
-- **Publishers:** the owners of the listed journals. **Funders:** those named most often in each topic's papers, as recorded by OpenAlex.
+- **Publishers:** the publishers of the journals that carry the most papers in each topic (journal papers only, so book publishers are not counted). **Funders:** those named most often in each topic's papers, as recorded by OpenAlex.
 - **Lenses:** author country, international collaboration, Global South, industry and government authors, single-author papers, authors per paper, papers not in English, books and chapters, top 10% and top 1% cited, diamond open access, UN goals, publishers and funders, all for 2015 to 2025.
 - **Keywords:** the 420 most used are on the map, from 2,000 collected.
+- **One-off bulk additions:** 62 topics and 13 subjects have a year in which one source was added to OpenAlex at once (for example 282,897 "Oxford University Press eBooks" records in Lexicography and Language Studies in 2023). Paper counts keep those years; growth, open access and Surprise me facts leave them out. Each such node carries a `bulk` list in `data/map.json`.
 - **Known gaps:** OpenAlex records fewer papers in languages other than English, in books and in many Global South journals. Author profiles can merge or split people by mistake, and topics are assigned by a machine.
 - **Not official rankings:** the atlas quartile is calculated here and is not the Scimago or Clarivate quartile. Lists show activity, not quality.
 - **Freshness:** retrieved from OpenAlex on the date shown at the foot of the page and refreshed by hand, so it can lag the live index.
@@ -20,20 +21,20 @@ ScholarSky shows a deliberate slice of [OpenAlex](https://openalex.org). This pa
 |---|---|
 | Topics with recorded papers | 1,523 (of 1,573) |
 | Subjects | 58 |
-| Journals | 8,600 |
-| Scholars | 12,432 |
+| Journals | 8,603 |
+| Scholars | 14,067 |
 | Institutions | 2,777 |
-| Publishers | 973 |
-| Funders | 11,382 |
+| Publishers | 1,752 (journal publishers) |
+| Funders shown in lists | 1,410 |
 | Countries in the author-country lens | 239 |
 | Keywords on the map | 420 (of 2,000 collected) |
-| Surprise me facts | 322 |
+| Surprise me facts | 321 |
 
 ## Files
 
 | File | Loaded | Contents |
 |---|---|---|
-| `data/map.json` | at start | Domains, fields, subjects, topics and keywords; yearly paper counts 2000 to 2025; links between topics; 3D positions for every view; growth, citations and open-access figures; topic descriptions; Surprise me facts |
+| `data/map.json` | at start | Domains, fields, subjects, topics and keywords; yearly paper counts 2000 to 2025; links between topics; 3D positions for every view; growth, citations (2000 to 2025, main topic) and open-access figures; one-off bulk additions; topic descriptions; Surprise me facts |
 | `data/deep.json` | on first card | For every topic and subject: the leading journals, publishers, scholars and institutions (2015 to 2025), with OpenAlex profiles (h-index, works, citations, ORCID, country, open-access status, DOAJ, APC) and the calculated atlas quartile |
 | `data/cuts.json` | on first lens | For every topic and subject: lens shares (country, language, type, UN goals, citation percentiles, Global South, collaboration, sector, team size, open-access route, study design, AI disclosure) and the funders named most often |
 

@@ -10,6 +10,6 @@ js = js.replace("import * as THREE from 'three';", "import * as THREE from './ve
 js = js.replace("import { OrbitControls } from 'three/addons/controls/OrbitControls.js';", "import { OrbitControls } from './vendor/OrbitControls.js';")
 assert "'three'" not in js and 'three/addons' not in js
 open(os.path.join(T, 'atlas.js'), 'w').write('// ScholarSky. Source of truth: github.com/sougatc/scholarsky (src/atlas.js); copied by scripts/port_to_site.py.\n' + js)
-for f in ('atlas.css', 'atlas.markup.html'): shutil.copy(os.path.join(ROOT, 'src', f), os.path.join(T, f))
-for f in ('map.json', 'deep.json', 'cuts.json'): shutil.copy(os.path.join(ROOT, 'data', f), os.path.join(D, f))
+for f in ('atlas.css', 'atlas.markup.html', 'search.js'): shutil.copy(os.path.join(ROOT, 'src', f), os.path.join(T, f))
+for f in ('map.json', 'deep.json', 'cuts.json', 'search-core.json', 'search-people.json'): shutil.copy(os.path.join(ROOT, 'data', f), os.path.join(D, f))
 print('ported to', S)

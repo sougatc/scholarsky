@@ -58,9 +58,9 @@ It is built for students choosing a field, researchers mapping a literature, jou
 |---|---|
 | **Topics** | 1,523 topics and 58 subjects in the social sciences and humanities |
 | **Years** | Paper counts from 2000 to 2025; deeper layers for 2015 to 2025 |
-| **Deeper layers** | 8,600 journals · 12,432 scholars · 2,777 institutions · 973 publishers · 11,382 funders |
+| **Deeper layers** | 8,603 journals · 14,067 scholars · 2,777 institutions · 1,752 journal publishers · 1,410 funders |
 | **Lenses** | 15 ways to shade the map, from author country (239 countries) to open access and UN goals |
-| **Discovery** | 322 verifiable "Surprise me" facts, search, nine starting points, list view |
+| **Discovery** | 321 verifiable "Surprise me" facts, search, nine starting points, list view |
 | **Output** | Share links that restore the exact view; 4K, HD and square PNG downloads with credits |
 | **Access** | Free, no sign-up, no tracking links; works on phones; colour-blind-safe and high-contrast themes |
 
@@ -227,7 +227,7 @@ Data: Priem, J., Piwowar, H., and Orr, R. (2022). OpenAlex: A fully-open index o
 
 See [CITATION.cff](CITATION.cff), or:
 
-> Chakraborty, S. (2026). *ScholarSky: a global atlas for the humanities and social sciences* (v3.1). curios-stuff.org. https://curios-stuff.org/resources/scholarsky/
+> Chakraborty, S. (2026). *ScholarSky: a global atlas for the humanities and social sciences* (v3.2). curios-stuff.org. https://curios-stuff.org/resources/scholarsky/
 
 ## Contact
 

@@ -7,7 +7,7 @@ for f in os.listdir(os.path.join(ROOT, 'fonts')):
     if f.endswith('.woff'): shutil.copy(os.path.join(ROOT, 'fonts', f), os.path.join(P, 'fonts', f))
 css = open(os.path.join(ROOT, 'fonts', 'site-fonts.src.css')).read().replace("url('/fonts/", "url('")
 open(os.path.join(P, 'fonts', 'site-fonts.css'), 'w').write(css)
-for f in ('atlas.css', 'atlas.js'): shutil.copy(os.path.join(ROOT, 'src', f), os.path.join(P, f))
+for f in ('atlas.css', 'atlas.js', 'search.js'): shutil.copy(os.path.join(ROOT, 'src', f), os.path.join(P, f))
 markup = open(os.path.join(ROOT, 'src', 'atlas.markup.html')).read()
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">

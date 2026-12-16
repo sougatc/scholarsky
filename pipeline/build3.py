@@ -10,7 +10,12 @@ for kind in ('t', 's'):
         en = o['lang'].get('en', 0); known = sum(o['lang'].values())
         books = sum(v for k, v in o['type'].items() if k in ('book', 'book-chapter'))
         top = o['top'].get('true', 0); tk = top + o['top'].get('false', 0)
-        e = {'n': o['n'], 'cc': {k: round(v / n, 4) for k, v in o['cc'].items() if v / n >= .0005},
+        # D3: author-country shares use the same base as the other affiliation-based shares (papers with a known
+        # affiliation), keep 5 decimals and drop no small share. 'cclo' (only when OpenAlex's group-by stopped at 200
+        # countries) is the smallest share listed: a country not listed is below it, not zero.
+        ccb = max(1, n - int((o.get('ncc') or {}).get('0', 0))) if 'ncc' in o else n
+        e = {'n': o['n'], 'cc': {k: round(v / ccb, 5) for k, v in o['cc'].items() if v > 0},
+             'cclo': round(min(o['cc'].values()) / ccb, 5) if len(o['cc']) >= 200 else None,
              'ne': r4(1 - en / known) if known else None, 'bk': r4(books / n), 'top': r4(top / tk) if tk else None,
              'sdg': {k: round(v / n, 4) for k, v in o['sdg'].items()}}
         if 'ncc' in o:
@@ -26,6 +31,9 @@ for kind in ('t', 's'):
                       'des': sorted(([k, v] for k, v in o['design'].items()), key=lambda x: -x[1])[:6],
                       'fund': sorted(([k, v] for k, v in o['fund'].items()), key=lambda x: -x[1])[:10]})
         out[kind][i] = e
+# D9: keep names only for funders that appear in a list (the raw dictionary also names every co-funder seen)
+shown = {k for kind in out for e in out[kind].values() for k, _ in e.get('fund', [])}
+FUND = {k: v for k, v in FUND.items() if k in shown}
 total = sum(1 for t in M['topics'] if sum(t['y']) > 0)
 cover = sum(1 for e in out['t'].values() if 'gs' in e) / total
 s = json.dumps({'g': out, 'cn': CN, 'sdg': SDG, 'fund': FUND, 'des': DES, 'cover': round(cover, 3)}, separators=(',', ':'), ensure_ascii=False)
