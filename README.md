@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero-dark.jpg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/hero-light.jpg">
-    <img alt="ScholarSky: a global atlas for the humanities and social sciences" src="docs/media/hero-dark.jpg" width="100%">
-  </picture>
+  <img alt="ScholarSky: a camera flies through 1,523 research topics drawn as a 3D sky of coloured stars" src="docs/media/scholarsky-film.gif" width="100%">
 </p>
 
 <h1 align="center">ScholarSky</h1>
@@ -46,7 +42,7 @@
 
 | Use it | Understand it | Build on it |
 |---|---|---|
-| [Why ScholarSky](#why-scholarsky) | [What the data covers](#what-the-data-covers) | [How it works](#how-it-works) |
+| [Why ScholarSky](#why-scholarsky) · [How it was built](#how-it-was-built) | [What the data covers](#what-the-data-covers) | [How it works](#how-it-works) |
 | [At a glance](#at-a-glance) | [Principles](#principles) | [Repository layout](#repository-layout) |
 | [Features](#features) | [FAQ](#faq) | [Run it locally](#run-it-locally) |
 | [Who it is for](#who-it-is-for) | [Licence and credits](#licence-and-credits) | [API and MCP server](#api-and-mcp-server) |
@@ -135,6 +131,24 @@ ScholarSky is also a free API and an MCP server, so apps, notebooks and AI assis
 curl "https://curios-stuff.org/api/scholarsky/v1/search?q=migration"
 claude mcp add --transport http scholarsky https://curios-stuff.org/api/scholarsky/mcp
 ```
+
+## How It Was Built
+
+ScholarSky was built in one day, on 16 December 2026, by [Sougat Chakraborty](https://x.com/sougat18), a mechanical engineer with no software background, working with [Claude](https://claude.ai). He described what he wanted, tested every version and made the decisions; Claude wrote the code.
+
+| Time (IST) | Milestone |
+|---|---|
+| 02:20 | First version from the OpenAlex data |
+| 05:10 | Live on curios-stuff.org (as SSH Atlas) |
+| 12:56 | ScholarSky 3.2: search, data corrections, usability fixes from AI-agent testing |
+| 13:58 | ScholarSky 3.3: public API and MCP server |
+| 15:52 | Launch film rendered |
+
+**What it took:** about 4,700 lines of code and under $5 of [OpenAlex](https://openalex.org) API credit. Usability testing was done by groups of AI agents working in parallel, and every fix was reviewed before release.
+
+**The launch film** is made from the data itself: a 3D renderer, also written with Claude, flies a camera through the real map, so every star on screen is a real topic. The voiceover and the score were made with [ElevenLabs](https://elevenlabs.io) (Eleven v4 voice and ElevenLabs Music).
+
+**Tools:** Claude (code, data pipeline, testing, docs), OpenAlex (data, CC0), three.js (3D), Cloudflare Workers (hosting, API, MCP server, usage metrics), ElevenLabs (voice and music).
 
 ## Who It Is For
 
