@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea that would make ScholarSky more useful.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+      description: Describe the task or question, not only the button you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter to you?
+      description: Who you are (student, researcher, journalist, librarian...) and how you would use it.
+  - type: textarea
+    id: else
+    attributes:
+      label: Anything else
+      description: Examples from other tools, sketches or links.

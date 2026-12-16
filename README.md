@@ -12,37 +12,40 @@
 1,523 research topics as a 3D sky you can explore, with the journals, publishers, scholars, institutions and funders behind each one.</p>
 
 <p align="center">
-  <a href="https://curios-stuff.org/resources/scholarsky/"><b>Open ScholarSky</b></a> &nbsp;·&nbsp;
-  <a href="docs/DATA.md">What the data covers</a> &nbsp;·&nbsp;
-  <a href="docs/METHOD.md">Method</a> &nbsp;·&nbsp;
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="https://curios-stuff.org/resources/scholarsky/"><b>Open ScholarSky →</b></a>
 </p>
 
 <p align="center">
+  <a href="docs/DATA.md">What the data covers</a> &nbsp;·&nbsp;
+  <a href="docs/METHOD.md">Method</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Feedback and contributing</a> &nbsp;·&nbsp;
+  <a href="CITATION.cff">Cite</a>
+</p>
+
+<p align="center">
+  <img alt="Version 3.2" src="https://img.shields.io/badge/version-3.2-c47a12">
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-c47a12">
   <img alt="Data: OpenAlex, CC0" src="https://img.shields.io/badge/data-OpenAlex%20%C2%B7%20CC0-2b2f3a">
   <img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-2b2f3a">
   <img alt="Graphics: CC BY-ND 4.0" src="https://img.shields.io/badge/graphics-CC%20BY--ND%204.0-2b2f3a">
-  <img alt="Built with three.js" src="https://img.shields.io/badge/three.js-0.170-2b2f3a">
+  <img alt="WCAG AA" src="https://img.shields.io/badge/contrast-WCAG%20AA-2b2f3a">
 </p>
 
 ---
 
+> [!NOTE]
+> **ScholarSky is free, needs no sign-up and runs in the browser on desktop, tablet and phone.** Found a bug, a layout problem, a wrong number or have an idea? Email **[help@curios-stuff.org](mailto:help@curios-stuff.org?subject=ScholarSky%20feedback)** or [open an issue](../../issues/new/choose).
+
 ## Contents
 
-- [Why ScholarSky](#why-scholarsky)
-- [At a Glance](#at-a-glance)
-- [Features](#features)
-- [What the Data Covers](#what-the-data-covers)
-- [How It Works](#how-it-works)
-- [Repository Layout](#repository-layout)
-- [Run It Locally](#run-it-locally)
-- [Refresh the Data](#refresh-the-data)
-- [Deployment](#deployment)
-- [Principles](#principles)
-- [Licence and Credits](#licence-and-credits)
-- [Cite ScholarSky](#cite-scholarsky)
-- [Contact](#contact)
+| Use it | Understand it | Build on it |
+|---|---|---|
+| [Why ScholarSky](#why-scholarsky) | [What the data covers](#what-the-data-covers) | [How it works](#how-it-works) |
+| [At a glance](#at-a-glance) | [Principles](#principles) | [Repository layout](#repository-layout) |
+| [Features](#features) | [FAQ](#faq) | [Run it locally](#run-it-locally) |
+| [Who it is for](#who-it-is-for) | [Licence and credits](#licence-and-credits) | [Refresh the data](#refresh-the-data) |
+| [Feedback](#feedback) | [Cite ScholarSky](#cite-scholarsky) | [Deployment](#deployment) |
 
 ## Why ScholarSky
 
@@ -50,25 +53,24 @@ Research in the humanities and social sciences is vast, multilingual and spread 
 
 ScholarSky is a free, open alternative. It draws every topic in the field as a point of light, places related topics close together, and lets anyone click through to the journals, publishers, scholars, institutions and funders behind it. Every number comes from [OpenAlex](https://openalex.org), an open index of about 250 million scholarly works, and every figure links back to its source so it can be checked.
 
-It is built for students choosing a field, researchers mapping a literature, journalists following a story, librarians, funders and policy teams.
-
 ## At a Glance
 
 | | |
 |---|---|
-| **Topics** | 1,523 topics and 58 subjects in the social sciences and humanities |
+| **Coverage** | 1,523 topics and 58 subjects in the social sciences and humanities |
 | **Years** | Paper counts from 2000 to 2025; deeper layers for 2015 to 2025 |
-| **Deeper layers** | 8,603 journals · 14,067 scholars · 2,777 institutions · 1,752 journal publishers · 1,410 funders |
+| **Deeper layers** | 8,603 journals · 14,067 scholars · 2,777 institutions · 1,752 publishers · 1,410 funders |
+| **Search** | About 63,000 names, typo and accent tolerant, plus a live OpenAlex lookup for anything not in the atlas |
 | **Lenses** | 15 ways to shade the map, from author country (239 countries) to open access and UN goals |
-| **Discovery** | 321 verifiable "Surprise me" facts, search, nine starting points, list view |
-| **Output** | Share links that restore the exact view; 4K, HD and square PNG downloads with credits |
-| **Access** | Free, no sign-up, no tracking links; works on phones; colour-blind-safe and high-contrast themes |
+| **Discovery** | 321 verifiable "Surprise me" facts, nine starting points, filter chips, list view and journal compare |
+| **Output** | Share links that restore the exact view; titled 4K, HD and square PNG downloads with credits; scholar cards |
+| **Access** | Desktop, tablet and phone layouts; 10 themes including colour-blind-safe and high contrast; WCAG AA text contrast |
 
 ## Features
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/explore-dark.jpg" alt="Every research topic is a star"><br><b>Every topic is a star.</b> Topics sit close to the ones their papers share. Colour by field, subject, growth, citations, open access or size.</td>
+<td width="50%"><img src="docs/media/explore-dark.jpg" alt="Every research topic is a star"><br><b>Every topic is a star.</b> Topics sit close to the ones their papers share. Colour by field, subject, growth, citations, open access or one of 15 measures.</td>
 <td width="50%"><img src="docs/media/discover-dark.jpg" alt="Topic details"><br><b>Click a star to read its story.</b> A plain-language summary, a 25-year trend and every number placed against all 1,523 topics.</td>
 </tr>
 <tr>
@@ -81,9 +83,28 @@ It is built for students choosing a field, researchers mapping a literature, jou
 </tr>
 <tr>
 <td><img src="docs/media/scholars-dark.jpg" alt="Scholars are recognised, not ranked"><br><b>Scholars are recognised, not ranked.</b> No league tables of people. Every listed scholar gets a profile, a map of their work and an "Is this you?" note.</td>
-<td><img src="docs/media/share-dark.jpg" alt="Share and export"><br><b>Share any view, export in 4K.</b> One link restores the view, angle, filters and selection. Images carry the source and licence.</td>
+<td><img src="docs/media/share-dark.jpg" alt="Share and export"><br><b>Share any view, export in 4K.</b> One link restores the view, angle, filters, selection and Surprise fact. Images carry a title, the source and the licence.</td>
 </tr>
 </table>
+
+<details>
+<summary><b>All features</b></summary>
+
+| Area | What you can do |
+|---|---|
+| **Views** | Universe (all of research), Topics (1,523) and Keywords (420 on the map) |
+| **Search** | Topics, subjects, about 34,000 keywords, journals, scholars, institutions, publishers and funders, grouped by type; live OpenAlex lookup flies to the closest topic |
+| **Explore** | Nine starting points; Colour by field, subject, growth, citations, open access or "More measures…"; filters by field, subject, trend and number shown, shown as removable chips |
+| **Cards** | Overview, Journals, Publishers, Scholars, Institutions and Funders tabs; click through to journal, scholar, institution and publisher cards with a Back trail |
+| **Time** | Year slider and play from 2000 to 2025; the open card follows the year |
+| **Surprise me** | 321 facts computed from the data, each with a check link; Undo and Share this fact |
+| **Share and export** | Links that reopen the exact state; titled, framed 4K (3840×2160), HD and square PNGs with a preview and descriptive file names |
+| **Scholar cards** | A square image with name, institution, works, citations, h-index, topics and the source |
+| **Researchers** | "Journals in this filter" list with side-by-side compare of up to three |
+| **Look** | 10 themes, 7 node palettes, display toggles, dot size, focus mode, movable panels |
+| **Access** | Keyboard shortcuts, reduced motion, touch wording on touch screens, 44px tap targets, no text under 13px |
+
+</details>
 
 ### The Scholar Card
 
@@ -91,65 +112,77 @@ It is built for students choosing a field, researchers mapping a literature, jou
 
 One click turns any listed scholar into a square image: name, institution and country, works, citations and h-index, the topics where they are among the most active voices, and their topics circled on the map. Source, date and licence are printed on every card.
 
+## Who It Is For
+
+| | |
+|---|---|
+| **Students** | See how a field is organised, what is growing and where to start reading |
+| **Researchers** | Map a literature, find the leading journals and voices in a topic, compare journals |
+| **Journalists** | Find a story in the data, share the exact view and download a credited image |
+| **Librarians and funders** | See coverage, open access, languages, regions and funding across fields |
+| **Policy teams** | Track topics linked to the UN Sustainable Development Goals and national research |
+
 ## What the Data Covers
 
 ScholarSky shows a deliberate slice of OpenAlex, not the whole index. The same list appears in the tool under **Data coverage**.
 
-- **Scope:** the social sciences and humanities as OpenAlex defines them: 1,523 topics with recorded papers (of 1,573) and 58 subjects. The Universe view shows the rest of research at domain, field and subject level only.
-- **Years:** paper counts run from 2000 to 2025. Journals, publishers, scholars, institutions, funders and lenses cover 2015 to 2025. The latest year can still be filling in.
-- **Journals, scholars and institutions:** the 10 with the most papers in each topic and subject. These are short lists, not complete ones.
-- **Publishers:** the owners of the listed journals. **Funders:** those named most often in each topic's papers.
-- **Lenses:** author country, international collaboration, Global South, industry and government authors, single-author papers, authors per paper, papers not in English, books and chapters, top 10% and top 1% cited, diamond open access, UN goals, publishers and funders.
-- **Keywords:** the 420 most used are on the map, from 2,000 collected.
-- **Known gaps:** OpenAlex records fewer papers in languages other than English, in books and in many Global South journals. Author profiles can merge or split people by mistake, and topics are assigned by a machine.
+- **Scope:** 1,523 topics with recorded papers (of 1,573 in OpenAlex's Social Sciences domain) and 58 subjects. The Universe view shows the rest of research at domain, field and subject level only.
+- **Years:** paper counts run from 2000 to 2025. Journals, publishers, scholars, institutions, funders and lenses cover 2015 to 2025.
+- **Short lists:** the 10 most active journals, scholars and institutions in each topic and subject. Not being listed says nothing about anyone's work.
+- **One-off bulk additions:** years when a single archive was added to OpenAlex at once are kept in the counts but left out of growth, open access and facts.
+- **Known gaps:** OpenAlex records fewer papers in languages other than English, in books and in many Global South journals. Author profiles can merge or split people, and topics are assigned by a machine.
 - **Not official rankings:** the atlas quartile is calculated here and is not the Scimago or Clarivate quartile. Lists show activity, not quality.
 
-Full detail: [docs/DATA.md](docs/DATA.md).
+Full detail and totals: [docs/DATA.md](docs/DATA.md). How every number is made: [docs/METHOD.md](docs/METHOD.md).
 
 ## How It Works
 
 ```mermaid
 flowchart TB
-  A[OpenAlex API] --> B[pipeline/pull*.py<br>cached requests]
+  A[OpenAlex API] --> B[pipeline/pull*.py<br>cached group-by counts]
   B --> C[work/<br>raw responses]
-  C --> D[pipeline/build*.py<br>pack and check]
-  D --> E[data/<br>map · deep · cuts]
-  E --> F[src/<br>atlas.js · css · markup]
+  C --> D[pipeline/build*.py<br>pack, clean, check]
+  D --> E[data/<br>map · deep · cuts · search]
+  E --> F[src/<br>atlas.js · search.js · css · markup]
   F --> G[curios-stuff.org<br>Astro on Cloudflare]
 ```
 
-1. **Pull.** Three scripts query the OpenAlex API with `group_by` counts, never paper-by-paper downloads. Every response is cached, so reruns cost nothing.
-2. **Build.** The build scripts pack the responses into three files, compute the 3D layout once (fixed seeds, no live simulation) and generate the Surprise me facts. Each prints checks to review before publishing.
-3. **Render.** A single ES module draws the sky with three.js using precomputed positions. `map.json` loads first (about 2 MB); `deep.json` and `cuts.json` load only when a card or lens needs them.
-4. **Publish.** The same `src/` files are copied into the curios-stuff.org Astro site, which serves them as static assets from a Cloudflare Worker.
+1. **Pull.** The pull scripts query the OpenAlex API with `group_by` counts, never paper-by-paper downloads. Every response is cached, so reruns cost nothing.
+2. **Build.** The build scripts pack the responses, detect one-off bulk additions, filter non-person and duplicate author records, compute the 3D layout once (fixed seeds), generate the facts and build the search index. Each prints checks to review before publishing.
+3. **Render.** A single ES module draws the sky with three.js from precomputed positions. Only `map.json` loads at start; the other files load when a card, lens or the search box first needs them.
+4. **Publish.** The same `src/` files are copied into the curios-stuff.org Astro site and served as static assets from a Cloudflare Worker.
 
 | File | Size | Loaded | Holds |
 |---|---|---|---|
-| `data/map.json` | 2.0 MB | at start | hierarchy, yearly counts, links, keywords, 3D positions, facts |
-| `data/deep.json` | 4.9 MB | on first card | journals, publishers, scholars, institutions and their profiles |
-| `data/cuts.json` | 2.9 MB | on first lens | lenses, research profiles and funders |
+| `data/map.json` | 2.0 MB | at start | hierarchy, yearly counts, links, keywords, 3D positions, facts, bulk-year flags |
+| `data/deep.json` | 5.2 MB | first card | journals, publishers, scholars, institutions and their profiles |
+| `data/cuts.json` | 3.6 MB | first lens | lenses, research profiles and funders |
+| `data/search-core.json` | 1.0 MB (about 200 KB compressed) | first search | topics, subjects and about 34,000 keywords |
+| `data/search-people.json` | 1.1 MB (about 290 KB compressed) | first search | journals, scholars, institutions, publishers and funders |
 
 ## Repository Layout
 
 ```
 scholarsky/
-├── src/                  The tool: atlas.js (ES module), atlas.css, atlas.markup.html
+├── src/                  The tool
+│   ├── atlas.js          Renderer, controls, cards, share and export (ES module)
+│   ├── search.js         Local index and live OpenAlex lookup
+│   ├── atlas.css         Styles (themes, layouts for desktop, tablet and phone)
+│   └── atlas.markup.html Panels, guide, method and data coverage text
 ├── pipeline/             Data pipeline, run from the repository root
-│   ├── pull.py           Topics, subjects, keywords, yearly counts, links
-│   ├── build.py          Packs data/map.json; calls layout.py and facts.py
-│   ├── layout.py         Precomputed 3D positions for every view
-│   ├── facts.py          The Surprise me facts, each with the view that shows it
-│   ├── pull2.py          Journals, publishers, scholars, institutions and profiles
-│   ├── build2.py         Packs data/deep.json; atlas quartile; non-person filter
-│   ├── pull3.py          Lenses, research profiles and funders
-│   └── build3.py         Packs data/cuts.json
+│   ├── pull.py / build.py        Topics, subjects, keywords, counts, links → data/map.json
+│   ├── layout.py / facts.py      3D positions and Surprise me facts
+│   ├── pull2.py / build2.py      Journals, publishers, scholars, institutions → data/deep.json
+│   ├── pull3.py / build3.py      Lenses, research profiles, funders → data/cuts.json
+│   ├── pull4.py                  Corrections: bulk years, citations, keywords, refilled lists
+│   └── build_search.py           Search index → data/search-*.json
 ├── data/                 Published data files (CC0, from OpenAlex)
 ├── scripts/
 │   ├── build_preview.py  Standalone preview in preview/
 │   └── port_to_site.py   Copies src/ and data/ into the curios-stuff.org site
 ├── fonts/                Self-hosted fonts (SIL Open Font Licence)
 ├── brand/                curios-stuff.org logo (not covered by the licence)
-└── docs/                 Data coverage, method, media
+└── docs/                 Data coverage, method and media
 ```
 
 ## Run It Locally
@@ -177,12 +210,14 @@ export OPENALEX_KEY=your-key
 python3 pipeline/pull.py   && python3 pipeline/build.py    # map: topics, counts, links, layout, facts
 python3 pipeline/pull2.py  && python3 pipeline/build2.py   # deep layers
 python3 pipeline/pull3.py  && python3 pipeline/build3.py   # lenses and funders
+python3 pipeline/pull4.py  && python3 pipeline/build.py && python3 pipeline/build2.py   # corrections
+python3 pipeline/build_search.py                            # search index
 ```
 
-- Delete `work/cache*` first to force fresh responses.
-- Each build prints its coverage. Expect `cover 1.0` for the deep layers and lenses; lenses switch on in the tool at 90% coverage.
-- `pull2.py` and `pull3.py` accept `CAP=<n>` to limit new requests per run, so a refresh can be spread across days.
-- Read the printed checks (largest movers, rising and fading keywords). Anything surprising should be checked in OpenAlex before publishing.
+- Delete `work/cache*` first to force fresh responses. `CAP=<n>` limits new requests per run, so a refresh can be spread across days.
+- Each build prints its coverage and checks. Expect `cover 1.0` for the deep layers and lenses.
+- Read the printed checks (bulk years, largest movers, rising and fading keywords) and verify anything surprising in OpenAlex before publishing.
+- The API key never goes into the browser. Live search uses OpenAlex's free, keyless endpoints.
 
 ## Deployment
 
@@ -192,9 +227,9 @@ ScholarSky runs inside [curios-stuff.org](https://curios-stuff.org), an Astro 5 
 |---|---|
 | Live address | `https://curios-stuff.org/resources/scholarsky/` |
 | Old address | `/resources/ssh-atlas/` redirects with a 301, so shared links keep working |
-| Page | `src/pages/resources/scholarsky/index.astro` in the site repository |
-| Tool files | `src/tools/scholarsky/` (with three.js vendored) |
+| Tool files | `src/tools/scholarsky/` in the site repository (three.js vendored) |
 | Data | `public/data/scholarsky/` |
+| Security | The site's Content-Security-Policy allows `https://api.openalex.org` for live search only |
 
 ```bash
 SITE=/path/to/curious-stuff.org python3 scripts/port_to_site.py
@@ -206,9 +241,41 @@ Then open a pull request on the site repository. Every pull request gets a Cloud
 
 - **Recognised, not ranked.** Scholars appear where they are among the most active voices on a topic. There are no rank numbers or league tables of people. Anyone listed can claim and correct their OpenAlex profile, or ask to be left out.
 - **Checkable.** Every figure comes from OpenAlex and links back to it. The atlas quartile is labelled as our own calculation, with a link to the official Scimago ranking.
+- **Honest about gaps.** Coverage limits, bulk additions and unranked journals are stated in the tool, not hidden.
 - **Open.** Free to use with no sign-up and no tracking links. Data under CC0, code under MIT.
-- **Accessible.** No text under 13px, 44px touch targets, keyboard shortcuts, reduced motion respected, and colour-blind-safe (Okabe and Ito) and high-contrast themes.
-- **Light.** Precomputed layouts instead of live simulation, lazy-loaded layers, self-hosted fonts and no third-party scripts on the live page.
+- **Accessible.** WCAG AA text contrast in every theme, colour-blind-safe palettes, keyboard shortcuts, reduced motion, 44px tap targets and no text under 13px.
+- **Light.** Precomputed layouts, lazy-loaded layers, self-hosted fonts and no third-party scripts on the live page.
+
+## FAQ
+
+<details><summary><b>Why is my name, journal or institution not listed?</b></summary>
+ScholarSky lists only the 10 most active in each topic and subject, by papers recorded in OpenAlex from 2015 to 2025. Search still finds most names through the live OpenAlex lookup. Not being listed says nothing about the quality of anyone's work. Write to help@curios-stuff.org to report something missing.</details>
+
+<details><summary><b>Why do some numbers differ from OpenAlex today?</b></summary>
+The data was retrieved on 16 December 2026. OpenAlex adds and reclassifies papers continually, so small differences are expected. Every panel has a "Check in OpenAlex" link that runs the same query live.</details>
+
+<details><summary><b>Is the atlas quartile an official ranking?</b></summary>
+No. It is calculated here from OpenAlex citations within each subject. Official quartiles come from Scimago and Clarivate; each journal card links to Scimago.</details>
+
+<details><summary><b>What is sent to OpenAlex when I search?</b></summary>
+Only searches the atlas cannot answer from its own files. Your browser connects to OpenAlex directly, so it sees your IP address, as any website does. Nothing else is sent, and searches are not stored.</details>
+
+<details><summary><b>Can I use the images?</b></summary>
+Yes, under CC BY-ND 4.0, with the credit printed on each image. The data is CC0.</details>
+
+## Feedback
+
+ScholarSky is in beta, and every message is read.
+
+| Send us | Include | How |
+|---|---|---|
+| **Bugs** | What you did, what you expected and what happened; a shared link and a screenshot | [Bug report](../../issues/new?template=bug_report.yml) or email |
+| **Layout or display problems** | Device, browser, screen size and what overlaps or looks wrong | [Bug report](../../issues/new?template=bug_report.yml) or email |
+| **Feature requests** | What you would like to do and why | [Feature request](../../issues/new?template=feature_request.yml) or email |
+| **Data corrections** | The topic, journal, scholar or number, and what it should be | [Data correction](../../issues/new?template=data_correction.yml) or email |
+| **Opt-outs** | The name and the profile link | Email only |
+
+Email: **[help@curios-stuff.org](mailto:help@curios-stuff.org?subject=ScholarSky%20feedback)**. See [CONTRIBUTING.md](CONTRIBUTING.md) for code contributions.
 
 ## Licence and Credits
 
@@ -221,14 +288,14 @@ Then open a pull request on the site repository. Every pull request gets a Cloud
 | three.js | MIT |
 | Name and logo | Not covered by any of the above |
 
-Data: Priem, J., Piwowar, H., and Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833. Topics were built by OpenAlex with CWTS, Leiden University.
+Data: Priem, J., Piwowar, H., and Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833. Topics were built by OpenAlex with CWTS, Leiden University. ScholarSky is independent and not affiliated with or endorsed by OpenAlex, OurResearch, CWTS or Elsevier.
 
 ## Cite ScholarSky
 
-See [CITATION.cff](CITATION.cff), or:
+See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button), or:
 
 > Chakraborty, S. (2026). *ScholarSky: a global atlas for the humanities and social sciences* (v3.2). curios-stuff.org. https://curios-stuff.org/resources/scholarsky/
 
-## Contact
+---
 
-Curated by Sougat Chakraborty for [curios-stuff.org](https://curios-stuff.org). Bugs, layout or display problems, feature requests, data corrections, opt-outs and questions: **help@curios-stuff.org** (please include your device, browser and a shared link where you can). GitHub issues and pull requests are welcome too.
+<p align="center">Curated by Sougat Chakraborty for <a href="https://curios-stuff.org">curios-stuff.org</a> · <a href="mailto:help@curios-stuff.org?subject=ScholarSky%20feedback">help@curios-stuff.org</a></p>

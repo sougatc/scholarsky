@@ -1,0 +1,37 @@
+name: Bug or display problem
+description: Something does not work, overlaps, is cut off or looks wrong.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping improve ScholarSky. A shared link (the share button in the tool) makes a bug much easier to find.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Shared link
+      description: Press the share button in ScholarSky and paste the link here.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Desktop or laptop, Tablet, Phone]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and screen size
+      placeholder: e.g. Chrome 131 on Windows, 1440 x 900
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshot
+      description: Drag an image here if you can.

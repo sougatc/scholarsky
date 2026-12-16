@@ -1,0 +1,26 @@
+name: Data correction
+description: A missing or wrong topic, journal, scholar, institution, funder or number.
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: ScholarSky's numbers come from OpenAlex. Scholars can also claim and correct their own OpenAlex profile, which ScholarSky picks up at its next data refresh. For opt-outs, please email help@curios-stuff.org instead.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The topic, subject, journal, scholar or institution, or a shared link to it.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What looks wrong, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: An OpenAlex link, ORCID, journal page or other evidence.
