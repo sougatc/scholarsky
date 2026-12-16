@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "scholarsky": {
+      "type": "http",
+      "url": "https://curios-stuff.org/api/scholarsky/mcp"
+    }
+  }
+}

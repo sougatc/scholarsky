@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use ScholarSky, please cite it as below."
 title: "ScholarSky: a global atlas for the humanities and social sciences"
 type: software
-version: "3.2"
+version: "3.3"
 date-released: 2026-12-16
 url: "https://curios-stuff.org/resources/scholarsky/"
 repository-code: "https://github.com/sougatc/scholarsky"

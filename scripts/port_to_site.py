@@ -12,4 +12,9 @@ assert "'three'" not in js and 'three/addons' not in js
 open(os.path.join(T, 'atlas.js'), 'w').write('// ScholarSky. Source of truth: github.com/sougatc/scholarsky (src/atlas.js); copied by scripts/port_to_site.py.\n' + js)
 for f in ('atlas.css', 'atlas.markup.html', 'search.js'): shutil.copy(os.path.join(ROOT, 'src', f), os.path.join(T, f))
 for f in ('map.json', 'deep.json', 'cuts.json', 'search-core.json', 'search-people.json'): shutil.copy(os.path.join(ROOT, 'data', f), os.path.join(D, f))
+api = os.path.join(ROOT, 'api', 'dist', 'v1')
+if os.path.isdir(api):
+    dst = os.path.join(D, 'api', 'v1')
+    if os.path.exists(dst): shutil.rmtree(dst)
+    shutil.copytree(api, dst)
 print('ported to', S)

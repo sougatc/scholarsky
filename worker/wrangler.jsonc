@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // ScholarSky API and MCP server: https://curios-stuff.org/api/scholarsky/
+  "name": "scholarsky-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "curios-stuff.org/api/scholarsky*", "zone_name": "curios-stuff.org" }
+  ],
+  // Reads the pre-split API files from the curios-stuff.org site Worker (no public subrequest).
+  "services": [
+    { "binding": "SITE", "service": "curious-stuff-org" }
+  ],
+  // Anonymous usage counts: one data point per request (no IP address, no query text).
+  "analytics_engine_datasets": [
+    { "binding": "USAGE", "dataset": "scholarsky_usage" }
+  ],
+  "observability": { "enabled": true },
+  // Secrets for the private dashboard at /api/scholarsky/stats (set with `wrangler secret put`):
+  //   STATS_KEY      any long random string
+  //   CF_ACCOUNT_ID  the Cloudflare account id
+  //   CF_API_TOKEN   an API token with "Account Analytics: Read"
+}

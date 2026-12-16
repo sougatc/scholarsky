@@ -1405,7 +1405,7 @@ function setupControls() {
   $$('#mobview button').forEach(b => b.addEventListener('click', () => { hideWelcome(); $$('#presets button').forEach(x => x.setAttribute('aria-pressed', 'false')); setView(b.dataset.view); }));
   $('#built').textContent = 'Data: OpenAlex · CC0 · retrieved ' + D.meta.built; $('#built2').textContent = 'Data: OpenAlex, CC0, retrieved ' + D.meta.built + '.';
   $('#pulled').textContent = D.meta.pulled; $('#nfacts').textContent = D.facts.length;
-  $('#mver').textContent = 'ScholarSky 3.2 · data retrieved ' + D.meta.pulled + '.';
+  $('#mver').textContent = 'ScholarSky 3.3 · data retrieved ' + D.meta.pulled + '.';
   $$('.tabs button').forEach(b => b.addEventListener('click', () => { hideWelcome(); $$('#presets button').forEach(x => x.setAttribute('aria-pressed', 'false')); setView(b.dataset.view); }));
   const seg = (sel, fn, reframe) => $(sel).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { fn(b); syncUI(); refresh(); if (reframe) frame(active, 900); } });
   seg('#colorby', b => { if (b.dataset.c === 'lens') { openMeasures(); return; } lensOpen = false; S.color = b.dataset.c; S.lens = null; S.lensKeep = null; $('#lens').value = ''; $('#lensvw').hidden = true; $('#lensnote').textContent = ''; });
@@ -1812,7 +1812,10 @@ addEventListener('keydown', e => {
   camera.position.set(600, 1100, 4200); controls.target.set(0, 0, 0);
   requestAnimationFrame(loop);
   const shared = location.hash.startsWith('#v=') && applyHash();
-  if (!shared) frame(active, RM ? 0 : 2600); else store.set('atlas-welcomed', '1');
+  // short links from the API and MCP server: '#s=t123' (topic), '#s=s12' (subject), '#s=k5' (keyword) open that card
+  const short = !shared && (location.hash.match(/^#s=([tsk]\d+)$/) || [])[1];
+  if (short && layers.topics.byKey.has(short) || short && layers.universe?.byKey.has(short) || short && layers.keywords?.byKey.has(short)) { store.set('atlas-welcomed', '1'); setTimeout(() => goKey(short), 300); }
+  else if (!shared) frame(active, RM ? 0 : 2600); else store.set('atlas-welcomed', '1');
   $('#load').style.opacity = 0; setTimeout(() => $('#load').remove(), 650);
   cvs.style.cursor = 'grab';
   if (!store.get('atlas-welcomed')) setTimeout(showCoach, RM ? 0 : 2200);

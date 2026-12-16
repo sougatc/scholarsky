@@ -19,6 +19,8 @@
   <a href="docs/DATA.md">What the data covers</a> &nbsp;·&nbsp;
   <a href="docs/METHOD.md">Method</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
+  <a href="docs/API.md">API</a> &nbsp;·&nbsp;
+  <a href="docs/MCP.md">MCP server</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Feedback and contributing</a> &nbsp;·&nbsp;
   <a href="DISCLAIMER.md">Disclaimer</a> &nbsp;·&nbsp;
   <a href="LICENSES/README.md">Licences</a> &nbsp;·&nbsp;
@@ -26,12 +28,13 @@
 </p>
 
 <p align="center">
-  <img alt="Version 3.2" src="https://img.shields.io/badge/version-3.2-c47a12">
+  <img alt="Version 3.3" src="https://img.shields.io/badge/version-3.3-c47a12">
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-c47a12">
   <img alt="Data: OpenAlex, CC0" src="https://img.shields.io/badge/data-OpenAlex%20%C2%B7%20CC0-2b2f3a">
   <img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-2b2f3a">
   <img alt="Graphics: CC BY-ND 4.0" src="https://img.shields.io/badge/graphics-CC%20BY--ND%204.0-2b2f3a">
   <img alt="WCAG AA" src="https://img.shields.io/badge/contrast-WCAG%20AA-2b2f3a">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-server-2b2f3a">
 </p>
 
 ---
@@ -46,8 +49,8 @@
 | [Why ScholarSky](#why-scholarsky) | [What the data covers](#what-the-data-covers) | [How it works](#how-it-works) |
 | [At a glance](#at-a-glance) | [Principles](#principles) | [Repository layout](#repository-layout) |
 | [Features](#features) | [FAQ](#faq) | [Run it locally](#run-it-locally) |
-| [Who it is for](#who-it-is-for) | [Licence and credits](#licence-and-credits) | [Refresh the data](#refresh-the-data) |
-| [Feedback](#feedback) | [Disclaimer](#disclaimer) · [Cite](#cite-scholarsky) | [Deployment](#deployment) |
+| [Who it is for](#who-it-is-for) | [Licence and credits](#licence-and-credits) | [API and MCP server](#api-and-mcp-server) |
+| [Feedback](#feedback) | [Disclaimer](#disclaimer) · [Cite](#cite-scholarsky) | [Refresh the data](#refresh-the-data) · [Deployment](#deployment) |
 
 ## Why ScholarSky
 
@@ -114,6 +117,25 @@ ScholarSky is a free, open alternative. It draws every topic in the field as a p
 
 One click turns any listed scholar into a square image: name, institution and country, works, citations and h-index, the topics where they are among the most active voices, and their topics circled on the map. Source, date and licence are printed on every card.
 
+## API and MCP Server
+
+ScholarSky is also a free API and an MCP server, so apps, notebooks and AI assistants can use the same data. **Credit is required:** show "Source: ScholarSky (curios-stuff.org), data from OpenAlex (CC0)" wherever results appear.
+
+| | |
+|---|---|
+| **REST API** | `https://curios-stuff.org/api/scholarsky/v1`: topics, subjects, journals, scholars, institutions, publishers, search, rankings and comparisons. No key, CORS open. [docs/API.md](docs/API.md) |
+| **MCP server** | `https://curios-stuff.org/api/scholarsky/mcp` (Streamable HTTP), 9 read-only tools. [docs/MCP.md](docs/MCP.md) |
+| **Claude Code plugin** | `/plugin marketplace add sougatc/scholarsky` then `/plugin install scholarsky@scholarsky` |
+| **Claude (web, desktop, mobile)** | Add a custom connector with the MCP URL above |
+| **Claude Desktop, local** | Run `plugin/server/scholarsky_mcp.py` (Python, no packages) from `claude_desktop_config.json` |
+| **Cursor, VS Code** | Point an HTTP MCP server at the URL above ([setup](docs/MCP.md#set-up)) |
+| **Usage metrics** | Anonymous counts on Cloudflare, no IP addresses or query text. [docs/USAGE-METRICS.md](docs/USAGE-METRICS.md) |
+
+```bash
+curl "https://curios-stuff.org/api/scholarsky/v1/search?q=migration"
+claude mcp add --transport http scholarsky https://curios-stuff.org/api/scholarsky/mcp
+```
+
 ## Who It Is For
 
 | | |
@@ -179,9 +201,14 @@ scholarsky/
 │   ├── pull4.py                  Corrections: bulk years, citations, keywords, refilled lists
 │   └── build_search.py           Search index → data/search-*.json
 ├── data/                 Published data files (CC0, from OpenAlex)
+├── api/build_api.py      Splits data/ into small API files (api/dist/v1/)
+├── worker/               Cloudflare Worker: REST API, MCP server, usage metrics, private stats page
+├── plugin/               Claude Code plugin: MCP config, skill, local stdio server
+├── .claude-plugin/       Plugin marketplace manifest
 ├── scripts/
 │   ├── build_preview.py  Standalone preview in preview/
-│   └── port_to_site.py   Copies src/ and data/ into the curios-stuff.org site
+│   ├── port_to_site.py   Copies src/, data/ and the API files into the curios-stuff.org site
+│   └── usage_report.py   API and MCP usage from Analytics Engine
 ├── fonts/                Self-hosted fonts (SIL Open Font Licence)
 ├── brand/                curios-stuff.org logo (not covered by the licence)
 └── docs/                 Data coverage, method and media
@@ -303,7 +330,7 @@ Full text: [DISCLAIMER.md](DISCLAIMER.md).
 
 See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button), or:
 
-> Chakraborty, S. (2026). *ScholarSky: a global atlas for the humanities and social sciences* (v3.2). curios-stuff.org. https://curios-stuff.org/resources/scholarsky/
+> Chakraborty, S. (2026). *ScholarSky: a global atlas for the humanities and social sciences* (v3.3). curios-stuff.org. https://curios-stuff.org/resources/scholarsky/
 
 ---
 
