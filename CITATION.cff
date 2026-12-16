@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use ScholarSky, please cite it as below."
+title: "ScholarSky: a global atlas for the humanities and social sciences"
+type: software
+version: "3.1"
+date-released: 2026-12-16
+url: "https://curios-stuff.org/resources/scholarsky/"
+repository-code: "https://github.com/sougatc/scholarsky"
+license: MIT
+authors:
+  - family-names: Chakraborty
+    given-names: Sougat
+    affiliation: curios-stuff.org
+keywords: [OpenAlex, humanities, social sciences, bibliometrics, science of science, three.js, data visualisation]
+references:
+  - type: article
+    title: "OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts"
+    authors:
+      - family-names: Priem
+        given-names: Jason
+      - family-names: Piwowar
+        given-names: Heather
+      - family-names: Orr
+        given-names: Richard
+    year: 2022
+    identifiers:
+      - type: other
+        value: "arXiv:2205.01833"

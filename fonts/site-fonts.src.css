@@ -1,0 +1,12 @@
+/* Self-hosted fonts (SIL Open Font License; licences in /public/fonts/OFL-*.txt).
+   Subset to Latin, Latin-1 and common punctuation, symbols and arrows. Served from this site,
+   so the first paint never waits on another server. Newsreader is split in two: a heading cut
+   (weights 600-700, optical size 48) and a text cut (weight 400, optical size 16). */
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-display.woff') format('woff'); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-text.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/plus-jakarta-sans.woff') format('woff'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono.woff') format('woff'); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/fonts/atkinson-hyperlegible-400.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/fonts/atkinson-hyperlegible-700.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/fonts/atkinson-hyperlegible-400-italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }

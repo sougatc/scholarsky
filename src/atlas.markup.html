@@ -1,0 +1,262 @@
+<div id="stage" role="img" aria-label="Interactive 3D map of research topics. Use the search box, the controls and the list view to explore it without a mouse."></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="hovertip" aria-hidden="true"></div>
+<div id="load"><div class="in"><div class="mono">curios-stuff.org · Resources</div><h2>ScholarSky<br><em>A global atlas for the humanities and social sciences</em></h2><div id="bar"><i></i></div><p id="loadmsg">Loading the map</p></div></div>
+
+<header id="mast">
+  <div class="kick mono"><a href="/" class="home" aria-label="curios-stuff.org home">curios-stuff.org</a> <i></i> <a href="/resources/" class="home">Resources</a></div>
+  <h1>ScholarSky <em>A global atlas for the humanities and social sciences</em></h1>
+  <p id="state" class="mono" aria-live="polite"></p>
+</header>
+
+<div id="mobview" class="glass" role="group" aria-label="View">
+  <button data-view="universe" aria-pressed="false">Universe</button><button data-view="topics" aria-pressed="true">Topics</button><button data-view="keywords" aria-pressed="false">Keywords</button>
+</div>
+
+<nav id="cmd" aria-label="Atlas controls">
+  <div id="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Search topics and keywords" aria-label="Search topics, subjects and keywords" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg"><kbd aria-hidden="true">/</kbd><div id="sugg" class="glass" role="listbox" aria-label="Search results"></div></div>
+  <div class="tabs glass" role="group" aria-label="View">
+    <span class="ind" aria-hidden="true"></span>
+    <button data-view="universe" aria-pressed="false" data-tip="All research: 4 domains, 26 fields and 252 subjects, sized by papers.">Universe</button>
+    <button data-view="topics" aria-pressed="true" data-tip="1,523 topics in the social sciences and humanities. Linked when papers are tagged with both.">Topics</button>
+    <button data-view="keywords" aria-pressed="false" data-tip="The 420 most-used keywords, placed near the subjects that use them.">Keywords</button>
+  </div>
+  <button id="surprise" class="btn pri" data-tip="Show a fact drawn from the data, with the view that explains it. Press again for another."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Surprise me</span></button>
+  <div class="icons glass" role="group" aria-label="Panels">
+    <button class="ib" id="bfilters" aria-pressed="true" aria-label="Explore panel" data-tip="Explore: starting points, colour, filters and keywords."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <button class="ib" id="bthemes" aria-pressed="false" aria-label="Themes and colours" data-tip="Themes and node colours, including colour-blind-safe and high-contrast ones."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" opacity=".9"/></svg></button>
+    <button class="ib" id="bshare" aria-label="Share or download this view" aria-haspopup="dialog" data-tip="Share a link to this exact view, or download it as a 4K image."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>
+    <button class="ib" id="bfocus" aria-label="Focus mode" data-tip="Hide every panel and see only the map. Press H to switch."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib" id="helpbtn" aria-label="How to use" data-tip="Guide: every feature, as questions and answers. Shortcut: ?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></button>
+  </div>
+</nav>
+
+<aside id="ctrl" class="win glass" aria-label="Explore panel">
+  <div class="wh"><b class="mono">Explore</b><button class="wmin" aria-label="Minimise Explore panel" data-tip="Fold to the title bar. Drag the title bar to move; drag the corner to resize."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="wx" aria-label="Close Explore panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ptabs" role="tablist" aria-label="Explore sections">
+    <span class="ind" aria-hidden="true"></span>
+    <button role="tab" aria-selected="true" aria-controls="p-start" id="t-start" data-pane="start">Start</button>
+    <button role="tab" aria-selected="false" aria-controls="p-colour" id="t-colour" data-pane="colour" tabindex="-1">Colour</button>
+    <button role="tab" aria-selected="false" aria-controls="p-filter" id="t-filter" data-pane="filter" tabindex="-1">Filter</button>
+    <button role="tab" aria-selected="false" aria-controls="p-kw" id="t-kw" data-pane="kw" tabindex="-1">Keywords</button>
+  </div>
+  <div class="wb">
+    <section class="pane on" id="p-start" role="tabpanel" aria-labelledby="t-start">
+      <p class="lead">Nine ways into the map. Each sets the view, colours and filters; change anything afterwards.</p>
+      <div class="index" id="presets"></div>
+    </section>
+    <section class="pane" id="p-colour" role="tabpanel" aria-labelledby="t-colour">
+      <div class="lab mono">Colour by</div>
+      <div class="seg" id="colorby">
+        <button data-c="field" aria-pressed="true" data-tip="One colour per field, such as Social Sciences or Psychology.">Field</button>
+        <button data-c="subject" aria-pressed="false" data-tip="One colour per subject (OpenAlex subfield).">Subject</button>
+        <button data-c="growth" aria-pressed="false" data-tip="Papers a year in 2022–25 against 2015–18.">Growth</button>
+        <button data-c="cites" aria-pressed="false" data-tip="Citations per paper, all years. Older and bigger topics collect more.">Citations</button>
+        <button data-c="oa" aria-pressed="false" data-tip="Share of 2020–25 papers free to read anywhere.">Open access</button>
+        <button data-c="size" aria-pressed="false" data-tip="Papers in the selected year, dim to bright.">Size</button>
+      </div>
+      <div id="lenswrap" hidden>
+        <div class="lab mono"><span>Lens</span><span>share of papers, 2015–25</span></div>
+        <div class="sel"><select id="lens" aria-label="Lens" data-tip="Colour every dot by one more OpenAlex measure, as a share of its papers.">
+          <option value="">None</option><option value="cc">With an author from a country…</option><option value="ne">Not written in English</option><option value="bk">Books and book chapters</option><option value="top">In the top 10% most cited</option><option value="sdg">Linked to a UN Sustainable Development Goal…</option><option value="gs">With a Global South institution</option><option value="intl">International collaboration</option><option value="ind">With an industry author</option><option value="gov">With a government author</option><option value="dia">Diamond open access</option><option value="solo">Single-author papers</option><option value="team">Average authors per paper</option><option value="top1">In the top 1% most cited</option><option value="pub" id="lenspub" disabled>Published by…</option>
+        </select></div>
+        <div class="sel" id="lensvw" hidden style="margin-top:6px"><select id="lensv" aria-label="Lens value"></select></div>
+        <p class="lead" id="lensnote" style="margin-top:8px"></p>
+      </div>
+      <div class="lab mono">Size by</div>
+      <div class="seg three" id="sizeby">
+        <button data-z="year" aria-pressed="true" data-tip="Papers in the year on the timeline.">That year</button>
+        <button data-z="total" aria-pressed="false" data-tip="All papers, 2000–2025.">All years</button>
+        <button data-z="even" aria-pressed="false" data-tip="Same size for every node, to see the structure.">Even</button>
+      </div>
+      <div class="lab mono">How to read</div>
+      <div class="read" style="margin-top:0">
+        <div><svg viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="currentColor"/><circle cx="17" cy="9" r="7" fill="currentColor" opacity=".85"/></svg><span><b>Size</b> is papers published.</span></div>
+        <div><svg viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="9" r="4" fill="currentColor"/><circle cx="21" cy="9" r="4" fill="currentColor"/><path d="M9 9h8" stroke="currentColor" stroke-width="1.2"/></svg><span><b>A line</b> means papers on one are often tagged with the other.</span></div>
+        <div><svg viewBox="0 0 26 18" aria-hidden="true"><circle cx="6" cy="8" r="3" fill="currentColor"/><circle cx="11" cy="12" r="3" fill="currentColor"/><circle cx="22" cy="6" r="3" fill="currentColor" opacity=".5"/></svg><span><b>Nearby</b> dots share readers and citations. Distance is a guide, not a measure.</span></div>
+      </div>
+      <p class="lead">Whole-map themes and other node colours are under the half-circle button at the top.</p>
+    </section>
+    <section class="pane" id="p-filter" role="tabpanel" aria-labelledby="t-filter">
+      <div class="lab mono">Field</div>
+      <div class="sel"><select id="field" aria-label="Field" data-tip="Show one field of the social sciences and humanities, or all of them. Not used in the Universe view."></select></div>
+      <div class="lab mono">Subject</div>
+      <div class="sel"><select id="subj" aria-label="Subject" data-tip="Narrow to one subject inside the chosen field."><option value="all">All subjects</option></select></div>
+      <div class="lab mono">Show</div>
+      <div class="seg" id="trend">
+        <button data-t="all" aria-pressed="true" data-tip="Everything that matches the other filters.">All</button>
+        <button data-t="up" aria-pressed="false" data-tip="Grew more than 15%, 2015–18 to 2022–25.">Growing</button>
+        <button data-t="down" aria-pressed="false" data-tip="Fell more than 10%, 2015–18 to 2022–25.">Shrinking</button>
+        <button data-t="new" aria-pressed="false" data-tip="Less than 5% of its papers came before 2015.">New since 2015</button>
+      </div>
+      <div class="lab mono">How many</div>
+      <div class="seg three" id="count">
+        <button data-n="50" aria-pressed="false" data-tip="Only the 50 largest in the selected year.">Top 50</button>
+        <button data-n="300" aria-pressed="false" data-tip="The 300 largest in the selected year.">Top 300</button>
+        <button data-n="0" aria-pressed="true" data-tip="Everything that matches.">All</button>
+      </div>
+      <div class="chips-f" id="fsum" aria-live="polite"></div>
+      <button class="ghost" id="clearf">Clear filters</button>
+    </section>
+    <section class="pane" id="p-kw" role="tabpanel" aria-labelledby="t-kw"><div id="kwpanel"></div></section>
+  </div>
+  <div class="wf">
+    <button id="reset" data-tip="Clear the selection and frame the whole map."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6"/></svg>Reset view</button>
+    <button id="listbtn" data-tip="Browse what is on screen as a list, largest first. Works with a keyboard and screen readers."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>List view</button>
+  </div>
+</aside>
+
+<aside id="info" class="win glass" aria-label="Details panel"><div class="wh"><b class="mono" id="infotitle">Details</b><button class="wmin" aria-label="Minimise details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="wx" aria-label="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wb" id="infobody" aria-live="polite"></div></aside>
+
+<aside id="theme" class="win glass" aria-label="Themes panel"><div class="wh"><b class="mono">Themes and colours</b><button class="wmin" aria-label="Minimise themes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button class="wx" aria-label="Close themes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wb">
+  <div class="lab mono">Theme</div>
+  <div class="themes" id="themes"></div>
+  <div class="lab mono">Node colours</div>
+  <div class="pal" id="pals"></div>
+  <div class="lab mono">Display</div>
+  <label class="tog" data-tip="The lines between related nodes.">Links <input type="checkbox" id="showlinks" checked></label>
+  <label class="tog" data-tip="Names of the largest nodes.">Labels <input type="checkbox" id="showlabels" checked></label>
+  <label class="tog" data-tip="A soft halo around each node.">Glow <input type="checkbox" id="glow" checked></label>
+  <label class="tog" data-tip="Background stars, in dark themes.">Stars <input type="checkbox" id="showstars" checked></label>
+  <label class="tog" data-tip="Turn the map slowly on its own.">Slow spin <input type="checkbox" id="spin"></label>
+  <div class="lab mono">Node size <span id="nsv" class="num">100%</span></div>
+  <input id="nscale" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="Node size" data-tip="Make every dot smaller or larger.">
+  <button class="ghost" id="resetlayout" data-tip="Put the panels back where they started.">Reset panel layout</button>
+</div></aside>
+
+<div id="keybar" role="group" aria-label="Colour key"><span class="mono" id="keyh">Key · field</span><div id="legend" aria-label="Colour key"></div></div>
+<button id="railbtn" class="glass" aria-expanded="false" aria-controls="rail" data-tip="Time and zoom: play the years, pick a year, zoom in or out. Key: T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="rt mono" id="railtxt">2025 · 100%</span></button>
+<aside id="rail" class="glass" aria-label="Time and zoom" aria-hidden="true">
+  <div class="rh"><b class="mono">Time and zoom</b><button class="x" id="railx" aria-label="Close time and zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="rsec">
+    <div class="lab mono"><span>Year</span><span>dots sized by papers</span></div>
+    <div class="yr"><button id="play" aria-label="Play years" data-tip="Play the years. Press again to pause."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><output id="yearval" for="year">2025</output></div>
+    <div class="tl"><input id="year" type="range" min="2000" max="2025" value="2025" aria-label="Year" data-tip="Dots are sized by papers in this year. Drag, or use the arrow keys."><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+  </div>
+  <div class="rsec">
+    <div class="lab mono"><span>Zoom</span><span>100% fits the map</span></div>
+    <div class="zrow"><button id="zout" aria-label="Zoom out" data-tip="Zoom out. Key: minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="zoomval" aria-haspopup="menu" aria-expanded="false" aria-label="Zoom level, 100%. Choose a level" data-tip="Choose a zoom level. Set the view, then download a 4K image from Share.">100%</button><button id="zin" aria-label="Zoom in" data-tip="Zoom in. Key: plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button id="zfit" aria-label="Fit to screen" data-tip="Fit everything on screen (100%). Key: 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg></button></div>
+    <input id="zslider" type="range" min="0" max="1000" value="500" aria-label="Zoom, 25% to 800%" data-tip="Slide to zoom from 25% to 800%.">
+    <div class="ticks zt" aria-hidden="true"><span style="left:8px">25%</span><span style="left:calc(8px + (100% - 16px) * .3333)">100%</span><span style="left:calc(8px + (100% - 16px) * .6667)">300%</span><span style="left:calc(100% - 8px)">800%</span></div>
+    <p class="lead">Scroll or pinch on the map to zoom too. Keys: <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> fits, <kbd>T</kbd> opens this panel.</p>
+  </div>
+</aside>
+<div id="zoommenu" class="glass" role="menu" aria-label="Zoom levels"></div>
+<button id="unfocus" class="btn glass" aria-label="Show panels">Show panels <kbd>H</kbd></button>
+
+<section id="fact" class="glass" aria-live="polite" aria-label="Surprise fact"></section>
+<section id="coach" class="glass" aria-labelledby="ch">
+  <div class="mono">Welcome</div>
+  <h2 id="ch">Get started in three steps</h2>
+  <ol>
+    <li><b><span>1</span>Ask</b><p>Search any topic or word, or pick a <em>starting point</em> in Explore.</p></li>
+    <li><b><span>2</span>Explore</b><p><em>Drag</em> to turn, <em>scroll</em> to zoom. Point at a dot for its name; click for its story.</p></li>
+    <li><b><span>3</span>Discover</b><p>Press <em>Surprise me</em> for one of 322 facts found in the data.</p></li>
+  </ol>
+  <div class="acts"><button class="btn pri" id="wok">Start exploring</button><button class="btn" id="wsurprise">Surprise me</button><button class="btn" id="whow">Full guide</button></div>
+</section>
+<span class="cm" id="cm1" aria-hidden="true">1</span><span class="cm" id="cm2" aria-hidden="true">2</span><span class="cm" id="cm3" aria-hidden="true">3</span>
+
+<div id="about" class="mono"><span id="built"></span><span class="row"><button id="covbtn">Data coverage</button><button id="methodbtn">Method and sources</button><button id="guidebtn">Guide</button></span></div>
+<section id="sharepop" class="glass" role="dialog" aria-labelledby="shh">
+  <button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="mono" style="color:var(--dim)">Share</div><h3 id="shh">Link to this exact view</h3>
+  <div class="row"><input id="sharelink" readonly aria-label="Link to this view"><button class="btn pri" id="copylink" data-ga-share="copy">Copy</button></div>
+  <button class="btn" id="nativeshare" style="width:100%;margin-top:6px" hidden>Share…</button>
+  <div class="mono" style="color:var(--dim);margin-top:18px">Download image</div>
+  <div class="ex"><button data-ex="3840x2160" data-ga-tile="research-atlas-4k">4K<small>3840 × 2160</small></button><button data-ex="1920x1080" data-ga-tile="research-atlas-hd">HD<small>1920 × 1080</small></button><button data-ex="2160x2160" data-ga-tile="research-atlas-square">Square<small>2160 × 2160</small></button></div>
+  <p class="msg" id="sharemsg" aria-live="polite">The link keeps the view, zoom, camera angle, colours, filters, year and selection.</p>
+</section>
+<div id="tip" role="tooltip"></div>
+
+<div class="modal" id="howto" role="dialog" aria-modal="true" aria-labelledby="hh"><div>
+  <button class="x" aria-label="Close guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="mono">Guide</div><h2 id="hh">How to use ScholarSky</h2>
+  <p style="color:var(--dim)">Short answers to common questions. Click a question to open it. For where the data comes from and how it is measured, see <button class="linkbtn" id="howmethod">Method, sources and disclaimer</button>.</p>
+  <div class="faq">
+    <h3>Getting started</h3>
+    <details open><summary>What is this?</summary><p>A map of what researchers in the social sciences and humanities write about. Every dot is a topic, subject or keyword. Big dots have more papers. Dots that sit close together, or are joined by a line, are often studied together. All numbers come from OpenAlex, a free, open index of scholarly papers.</p></details>
+    <details><summary>What data is included, and what is not?</summary><ul><li>1,523 topics and 58 subjects in the social sciences and humanities.</li><li>Paper counts for 2000 to 2025; journals, scholars, institutions, publishers, funders and lenses for 2015 to 2025.</li><li>The 10 most active journals, scholars and institutions per topic and subject: short lists, not complete ones.</li><li>OpenAlex has gaps in non-English work, books and many Global South journals, and its author profiles can contain errors.</li><li>The atlas quartile is not an official ranking.</li></ul><p>Full detail: <button class="lnk" data-cov>Method › What the data covers</button>.</p></details>
+    <details><summary>How do I move, resize or hide the panels?</summary><ul><li><b>Move:</b> drag a panel by its title bar.</li><li><b>Resize:</b> drag its bottom-right corner.</li><li><b>Shrink:</b> press – to fold it to its title bar; press again to open it.</li><li><b>Hide or show:</b> use the buttons at the top right (Explore, Themes, Focus), or press <kbd>H</kbd> to hide everything and see only the map.</li><li><b>Start again:</b> Themes › Reset panels. The atlas remembers your layout on this device.</li></ul></details>
+    <details><summary>Can I change the colours or the look?</summary><p>Yes. Press the half-circle button at the top right. Choose a whole theme (background, panels and dots together) such as Deep space, Paper or High contrast, then, if you like, a different set of node colours. There are colour-blind-safe themes for dark and light backgrounds. You can also turn links, labels, glow and stars on or off, and make every dot larger or smaller.</p></details>
+    <details><summary>How do I move around?</summary><ul><li><b>Mouse:</b> drag to turn, scroll to zoom, right-drag (or Shift and drag) to slide sideways.</li><li><b>Touch screen:</b> drag with one finger to turn, pinch to zoom, drag with two fingers to slide.</li><li><b>Lost?</b> Press <b>Reset view</b> at the foot of the Explore panel, or <kbd>Esc</kbd>.</li></ul></details>
+    <details><summary>How do I zoom, share a view or download an image?</summary><ul><li><b>Zoom:</b> scroll or pinch on the map, or open the <b>Time · Zoom</b> tab on the right edge (key <kbd>T</kbd>) for a slider, set levels from 25% to 800%, and Fit. Keys <kbd>+</kbd>, <kbd>-</kbd> and <kbd>0</kbd> work anywhere. 100% shows everything on screen.</li><li><b>Share:</b> the share button at the top makes a link that reopens exactly this view, zoom, colours, filters, year and selection.</li><li><b>Download:</b> in the same panel, save the view as a 4K, HD or square PNG with a credit line and the data source. Set the zoom first; the image matches what you see.</li></ul></details>
+    <details><summary>How do I find out what a dot is?</summary><p>Point at it to see its name, how many papers it had, and its growth. Click it to open a panel with a plain description, its key numbers (each with a bar showing where it ranks against all topics), a 2000–2025 trend line, its most-used keywords and the topics it is most connected to. Click any name in the panel to fly there.</p></details>
+    <details><summary>How do I find a particular topic or word?</summary><p>Type in the search box at the top (shortcut <kbd>/</kbd>). Pick a result with the mouse, or with the arrow keys and <kbd>Enter</kbd>. The atlas flies to it and opens its panel.</p></details>
+    <details><summary>What does "Surprise me" do?</summary><p>It picks one of more than 300 facts computed from the data, such as the fastest-growing topic in a subject or a strong bridge between two fields. It sets up the map to show it and flies there. Press <b>Another surprise</b> for the next one; you will not see the same fact twice until you have seen them all. Each fact has a link to check it in OpenAlex.</p></details>
+    <h3>Views</h3>
+    <details><summary>What are Universe, Topics and Keywords?</summary><ul><li><b>Universe:</b> all of research: 4 domains, 26 fields and 252 subjects. Useful to see where the social sciences and humanities sit next to medicine, physics and the rest.</li><li><b>Topics:</b> the 1,523 topics in the social sciences and humanities. Each field forms its own cluster.</li><li><b>Keywords:</b> the 420 most-used keywords, each placed near the subjects that use it. Grey dots are subjects.</li></ul></details>
+    <details><summary>What do size, colour and lines mean?</summary><ul><li><b>Size:</b> papers in the year on the timeline (Time · Zoom tab on the right; change it under Explore › Colour › Size by).</li><li><b>Colour:</b> whatever you choose under "Colour by"; the Key underneath explains it.</li><li><b>Lines:</b> papers about one topic are often also tagged with the other.</li><li><b>Position:</b> a guide to closeness, not an exact measurement.</li></ul></details>
+    <h3>Filters and colours</h3>
+    <details><summary>What are the four tabs in Explore?</summary><ul><li><b>Start:</b> nine ready-made ways into the map.</li><li><b>Colour:</b> what the colours and sizes show, and how to read the map.</li><li><b>Filter:</b> narrow by field, subject, trend and number shown.</li><li><b>Keywords:</b> the fastest rising and fading keywords for the current filter.</li></ul></details>
+    <details><summary>What do the starting points do?</summary><p>Each sets a ready-made combination of view, colour and filters, for example "What's growing" or "Humanities up close". Use one as a starting point, then change any control.</p></details>
+    <details><summary>What do the Colour by options mean?</summary><ul><li><b>Field / Subject:</b> one colour per field or per subject.</li><li><b>Growth:</b> papers a year in 2022–25 compared with 2015–18.</li><li><b>Citations:</b> citations per paper, all years.</li><li><b>Open access:</b> share of 2020–25 papers free to read anywhere.</li><li><b>Size:</b> papers in the selected year.</li></ul><p>Themes and palettes change the colours only, never the data. The colour-blind-safe themes use the Okabe–Ito colours, designed to be told apart by most people with colour-vision deficiency.</p></details>
+    <details><summary>How do the filters work together?</summary><p>Field, Subject, Show and How many all apply at once. For example: Field = Arts and Humanities, Show = Growing, How many = Top 50 gives the 50 largest growing humanities topics. If nothing matches, the line under the title says so; set Show back to "All".</p></details>
+    <details><summary>What does the timeline do?</summary><p>Open the Time · Zoom tab on the right edge. The timeline resizes every dot to its paper count in that year. Press play to watch 2000 to 2025. Keywords start in 2010. The latest year can still be filling in.</p></details>
+    <details><summary>What are rising and fading keywords?</summary><p>Keywords whose papers a year changed most between 2015–18 and 2022–25, among those with at least 150 papers in 2025. Click one to see where it is used.</p></details>
+    <h3>Going deeper</h3>
+    <details><summary>How do I see journals, publishers, scholars or funders?</summary><p>Click any topic or subject, then use the tabs in its card: Overview, Journals, Publishers, Scholars, Institutions, Funders. Click a journal, scholar, institution or publisher to open its own card, then keep going: each card lists the topics and subjects where it leads. Press <b>Back</b> to retrace your steps.</p></details>
+    <details><summary>I'm a scholar listed here. What does it mean?</summary><p>Your name appears where you are among the most active authors on a topic or subject, by papers recorded in OpenAlex for 2015 to 2025. It is a recognition of where you work, not a score of its quality. Your card shows your map across the atlas, lets you download it as an image to share, and explains how to claim and correct your OpenAlex profile. To be left out, write to help@curios-stuff.org.</p></details>
+    <details><summary>What is the "atlas quartile"?</summary><p>A quartile ScholarSky calculates itself from OpenAlex citations, within each subject. It is not the official Scimago or Clarivate quartile. Each journal card has a link to check the official Scimago ranking.</p></details>
+    <details><summary>What are lenses?</summary><p>Under Explore › Colour, a lens colours every dot by one more measure: for example the share of papers with an author in India, at a Global South institution or in industry; international collaboration; single-author papers; diamond open access; non-English papers; books; the most cited; or a UN Sustainable Development Goal. The key at the bottom shows the range.</p></details>
+    <h3>Reading it fairly</h3>
+    <details><summary>Does a big or growing dot mean a topic is better?</summary><p>No. ScholarSky shows how much is published, not quality, value or truth. A shrinking topic may be mature, renamed, or published mainly in books, which OpenAlex covers less fully.</p></details>
+    <details><summary>Why might a number differ from OpenAlex today?</summary><p>OpenAlex keeps adding and reclassifying papers. ScholarSky uses data retrieved on the date shown at the bottom right. Every panel's "Check these numbers in OpenAlex" link shows today's live count.</p></details>
+    <details><summary>Where does the data come from, and how often is it updated?</summary><p>From OpenAlex (CC0 licence). ScholarSky is rebuilt from fresh OpenAlex data from time to time; the retrieval date is always shown. See "Sources, method and disclaimer" for details.</p></details>
+    <h3>Access</h3>
+    <details><summary>Can I use it with a keyboard or a screen reader?</summary><ul><li><kbd>Tab</kbd> moves through every control; <kbd>Enter</kbd> or <kbd>Space</kbd> presses it.</li><li><kbd>/</kbd> jumps to search, <kbd>?</kbd> opens this guide, <kbd>H</kbd> hides or shows the panels, <kbd>T</kbd> opens time and zoom, <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> zoom, <kbd>Esc</kbd> closes dialogs and clears a selection.</li><li><b>List view</b> (foot of the Explore panel) lists everything on screen as text, largest first; choosing an item opens its panel, which is read aloud.</li><li>Movement is reduced if your device asks for reduced motion.</li></ul></details>
+    <details><summary>Does it work on a phone?</summary><p>Yes. Use the buttons at the top to open Explore or Themes as a sheet at the bottom of the screen. Tap a dot to open its details. Time and zoom are in the tab on the right edge; switch views with the buttons at the top.</p></details>
+  </div>
+</div></div>
+
+<div class="modal" id="method" role="dialog" aria-modal="true" aria-labelledby="mh"><div>
+  <button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="mono">Method</div><h2 id="mh">Sources, method and disclaimer</h2>
+  <h3>Source</h3>
+  <p>Every number comes from <a href="https://openalex.org">OpenAlex</a>, a free and open index of about 250 million scholarly works run by the non-profit OurResearch, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Retrieved from the OpenAlex API (api.openalex.org) on <span id="pulled"></span>.</p>
+  <p style="font-size:14px;color:var(--dim)">Cite OpenAlex as: Priem, J., Piwowar, H., &amp; Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.</p>
+<h3 id="coverage">What the data covers, and what it does not</h3>
+  <ul>
+    <li><b>Scope:</b> the social sciences and humanities as OpenAlex defines them: 1,523 topics and 58 subjects. The Universe view shows the rest of research at domain, field and subject level only.</li>
+    <li><b>Years:</b> paper counts run from 2000 to 2025. Journals, publishers, scholars, institutions, funders and lenses cover 2015 to 2025. The latest year can still be filling in.</li>
+    <li><b>Journals, scholars and institutions:</b> the 10 with the most papers in each topic and subject. These are short lists, not complete ones, so many active people and venues are not shown.</li>
+    <li><b>Publishers:</b> the owners of the listed journals. <b>Funders:</b> those named most often in each topic's papers, as recorded by OpenAlex.</li>
+    <li><b>Lenses:</b> author country, international collaboration, Global South, industry and government authors, single-author papers, authors per paper, papers not in English, books and chapters, top 10% and top 1% cited, diamond open access, UN goals, publishers and funders, all for 2015 to 2025.</li>
+    <li><b>Keywords:</b> the 420 most used are on the map, from 2,000 collected.</li>
+    <li><b>Known gaps:</b> OpenAlex records fewer papers in languages other than English, in books and in many Global South journals. Author profiles can merge or split people by mistake, and topics are assigned by a machine.</li>
+    <li><b>Not official rankings:</b> the atlas quartile is calculated here and is not the Scimago or Clarivate quartile. Lists show activity, not quality.</li>
+    <li><b>Freshness:</b> retrieved from OpenAlex on the date shown at the foot of the page and refreshed by hand, so it can lag the live index.</li>
+  </ul>
+    <h3>How the categories are made (by OpenAlex)</h3>
+  <ul>
+    <li><b>Topics</b> were built by OpenAlex with CWTS at Leiden University by clustering papers on their citations; a language model named and described each cluster (<a href="https://help.openalex.org/data/topics/">OpenAlex topic documentation</a>).</li>
+    <li><b>Subjects, fields and domains</b> follow Scopus's ASJC subject categories: 4 domains, 26 fields, 252 subjects and 4,516 topics.</li>
+    <li><b>Each paper's topics</b> are assigned by an OpenAlex classifier reading its title, abstract and journal; the most likely becomes its main topic. A new classifier replaced the old one in October 2026, so counts can shift slightly when OpenAlex updates.</li>
+    <li><b>Keywords</b> are also assigned to papers automatically by OpenAlex.</li>
+  </ul>
+  <h3>How this atlas measures</h3>
+  <ul>
+    <li><b>Topics view:</b> the 1,523 topics with recorded papers in OpenAlex's Social Sciences domain (of 1,573; the 50 with none are left out), which also holds the humanities, economics, psychology and business.</li>
+    <li><b>Size:</b> papers whose main topic is that node, in the year on the slider (or all years, if chosen).</li>
+    <li><b>Links:</b> two topics are linked when papers about one are often also tagged with the other (2015–2025); each node keeps its strongest partners.</li>
+    <li><b>Position:</b> fields form clusters, subjects sit inside them, and linked topics are pulled together. The layout is computed once from these links; distance is a guide, not a measurement.</li>
+    <li><b>Growth:</b> average papers a year in 2022–25 against 2015–18. <b>Citations:</b> per paper, all years. <b>Open access:</b> share of 2020–25 papers free to read anywhere.</li>
+    <li><b>Keywords:</b> the 2,000 most used in the social sciences and humanities since 2015 (top 200 of each subject, merged); the map shows the top 420.</li>
+    <li><b>Surprise me:</b> <span id="nfacts"></span> facts computed from the same data, each with a link to check it.</li>
+  </ul>
+  <h3>Deeper layers</h3>
+  <ul>
+    <li><b>Journals, publishers, scholars, institutions and funders</b> for each subject and topic are the ten largest by number of papers, 2015–2025, counted with OpenAlex's group-by on the papers whose main topic it is. Publishers are the direct publisher of the venue (an imprint such as Routledge is counted under its own name).</li>
+    <li><b>Journal profiles</b> (h-index, 2-year citations per paper, works, open-access status, DOAJ listing, APC) and <b>scholar profiles</b> (h-index, works, citations, last known institution, ORCID) come from OpenAlex's source and author records. Author profiles whose names are institutions, or with an h-index under 2 and fewer than 10 citations, are left out as likely mis-matches.</li>
+    <li><b>Atlas quartile (calculated):</b> a journal's position among the leading journals of a subject in this atlas, ranked by OpenAlex 2-year citations per paper, split into four equal groups. It is not an official ranking. Official quartiles come from <a href="https://www.scimagojr.com">Scimago (SJR)</a> and Clarivate's Journal Citation Reports, which use other data and methods; every journal card links to its Scimago page.</li>
+    <li><b>Research profile and lenses:</b> shares of papers with an author in a given country, at a Global South institution, at a company or government body, in two or more countries; single-author share and authors per paper; language; books and chapters; open-access route (diamond, gold, hybrid, bronze, green, closed); top 10% and top 1% most cited (OpenAlex normalised citation percentile); links to UN Sustainable Development Goals (OpenAlex classifier); study designs; and papers disclosing AI use. Affiliation-based shares use only papers with a known affiliation.</li>
+    <li><b>Scholars</b> appear where they are among the ten most active authors of a topic or subject (papers, 2015 to 2025). ScholarSky shows no league table of people: lists carry no rank numbers, and cards describe where a scholar is active, not how they compare. Profiles can be claimed and corrected on OpenAlex, and anyone can ask to be left out (help@curios-stuff.org).</li>
+    <li><b>Funding</b> is recorded mainly when publishers deposit it with Crossref, so it is sparse in the social sciences and humanities; absence does not mean no funding.</li>
+  </ul>
+  <h3>Check any number yourself</h3>
+  <p>Every panel and fact has a "Check in OpenAlex" link that runs the same query. Counts change as OpenAlex adds and reclassifies papers, so small differences from the retrieval date are expected.</p>
+  <h3>Disclaimer</h3>
+  <p>This atlas is for exploring and orienting, not for judging. It shows how much is published on what, as recorded by OpenAlex on the retrieval date. It says nothing about the quality, value or truth of any field, topic, scholar or institution. Errors or gaps in the source data carry through; some sharp rises and falls may reflect changes in what OpenAlex indexes rather than in research. Humanities research appears largely in books, which OpenAlex covers less fully than journal articles, and coverage leans towards English-language work. Topic names and descriptions are generated automatically. The latest year can still be filling in. A few keywords jump in a single year because a whole archive was added at once (for example about 100,000 Persepolis Fortification Archive records in 2021); those are left out of keyword trends. This atlas is independent and not affiliated with or endorsed by OpenAlex, OurResearch, CWTS or Elsevier (Scopus).</p>
+  <p id="mver" style="color:var(--dim);font-size:13px"></p>
+</div></div>
