@@ -23,4 +23,5 @@ SOFTWARE.
 This licence covers the code in src/, pipeline/ and scripts/. The data in data/
 is CC0 1.0 (from OpenAlex). Exported images are CC BY-ND 4.0. Fonts in fonts/
 are under the SIL Open Font Licence 1.1. The ScholarSky and curios-stuff.org
-names and logo are not licensed.
+names and logo are not licensed. See LICENSES/ and NOTICE.md for third-party licences, and
+DISCLAIMER.md for the terms of use of the data and images.

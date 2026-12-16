@@ -3,6 +3,7 @@
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
 ## 3.2 | 16-12-2026 | 12:56 IST (site v1.14.0)
+- **Licences and disclaimer:** LICENSES/ (CC0, CC BY-ND 4.0, OFL, three.js MIT), NOTICE.md and DISCLAIMER.md; a Licences section and personal-data, no-warranty and no-evaluation lines in Method.
 - **Feedback:** a "Found a bug, a layout problem or have an idea?" guide entry, a Feedback section in Method and a line at the foot of Explore › Start invite bugs, layout or display problems, feature requests and data corrections to help@curios-stuff.org.
 - Fixes from a six-part review (layout, controls, colour, end-to-end, data, search). Full detail in the site changelog entry v1.14.0.
 - **Search:** about 63,000 names (topics, about 34,000 keywords, journals, scholars, institutions, publishers, funders), accent, punctuation, word-order and typo tolerant, grouped by type; live OpenAlex lookup for misses. New: `src/search.js`, `pipeline/build_search.py`, `data/search-core.json`, `data/search-people.json`.

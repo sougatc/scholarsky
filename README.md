@@ -20,6 +20,8 @@
   <a href="docs/METHOD.md">Method</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Feedback and contributing</a> &nbsp;·&nbsp;
+  <a href="DISCLAIMER.md">Disclaimer</a> &nbsp;·&nbsp;
+  <a href="LICENSES/README.md">Licences</a> &nbsp;·&nbsp;
   <a href="CITATION.cff">Cite</a>
 </p>
 
@@ -45,7 +47,7 @@
 | [At a glance](#at-a-glance) | [Principles](#principles) | [Repository layout](#repository-layout) |
 | [Features](#features) | [FAQ](#faq) | [Run it locally](#run-it-locally) |
 | [Who it is for](#who-it-is-for) | [Licence and credits](#licence-and-credits) | [Refresh the data](#refresh-the-data) |
-| [Feedback](#feedback) | [Cite ScholarSky](#cite-scholarsky) | [Deployment](#deployment) |
+| [Feedback](#feedback) | [Disclaimer](#disclaimer) · [Cite](#cite-scholarsky) | [Deployment](#deployment) |
 
 ## Why ScholarSky
 
@@ -279,16 +281,23 @@ Email: **[help@curios-stuff.org](mailto:help@curios-stuff.org?subject=ScholarSky
 
 ## Licence and Credits
 
-| What | Licence |
-|---|---|
-| Code (`src/`, `pipeline/`, `scripts/`) | [MIT](LICENSE) |
-| Data (`data/`) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), from OpenAlex |
-| Exported images and graphics | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) |
-| Fonts | SIL Open Font Licence 1.1 (Newsreader, Plus Jakarta Sans, JetBrains Mono, Atkinson Hyperlegible) |
-| three.js | MIT |
-| Name and logo | Not covered by any of the above |
+| What | Licence | Text |
+|---|---|---|
+| Code (`src/`, `pipeline/`, `scripts/`) | MIT | [LICENSE](LICENSE) |
+| Data (`data/`) | CC0 1.0, from OpenAlex | [LICENSES/CC0-1.0.md](LICENSES/CC0-1.0.md) |
+| Exported images, `docs/media/`, guide and method text | CC BY-ND 4.0 | [LICENSES/CC-BY-ND-4.0.md](LICENSES/CC-BY-ND-4.0.md) |
+| Fonts (Newsreader, Plus Jakarta Sans, JetBrains Mono, Atkinson Hyperlegible) | SIL Open Font Licence 1.1 | [LICENSES/](LICENSES/README.md) |
+| three.js | MIT | [LICENSES/three.js-MIT.txt](LICENSES/three.js-MIT.txt) |
+| ScholarSky and curios-stuff.org names, logo | Not licensed | [NOTICE.md](NOTICE.md) |
 
-Data: Priem, J., Piwowar, H., and Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833. Topics were built by OpenAlex with CWTS, Leiden University. ScholarSky is independent and not affiliated with or endorsed by OpenAlex, OurResearch, CWTS or Elsevier.
+Data: Priem, J., Piwowar, H., and Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833. Topics were built by OpenAlex with CWTS, Leiden University. Third-party credits are in [NOTICE.md](NOTICE.md).
+
+## Disclaimer
+
+> [!IMPORTANT]
+> ScholarSky is for exploring and orienting, not for judging. It shows how much is published on what, as recorded by OpenAlex, and says nothing about the quality of any field, journal, scholar or institution. Lists show activity, not merit, and must not be used to rank, hire, promote, fund or evaluate people or organisations. The atlas quartile is not an official ranking. Data comes from public OpenAlex records with their known gaps; scholars can correct their profile on OpenAlex or ask to be left out. Provided as is, without warranty. ScholarSky is independent and not endorsed by OpenAlex, OurResearch, CWTS, Elsevier, Scimago, Clarivate or any organisation shown.
+
+Full text: [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Cite ScholarSky
 

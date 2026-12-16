@@ -1,0 +1,22 @@
+# Notice
+
+ScholarSky: a global atlas for the humanities and social sciences.
+Copyright (c) 2026 Sougat Chakraborty (curios-stuff.org).
+
+## Third-party data
+
+- **OpenAlex** (https://openalex.org), run by the non-profit OurResearch. Data released under CC0 1.0. Topics were built by OpenAlex with CWTS, Leiden University; subjects, fields and domains follow Scopus's ASJC categories. ScholarSky is independent and is not affiliated with, sponsored by or endorsed by OpenAlex, OurResearch, CWTS, Leiden University, Elsevier (Scopus), Scimago or Clarivate.
+
+## Third-party software and fonts
+
+- **three.js** 0.170, Copyright 2010-2024 three.js authors, MIT licence ([LICENSES/three.js-MIT.txt](LICENSES/three.js-MIT.txt)).
+- **Newsreader**, Copyright 2020 The Newsreader Project Authors, SIL OFL 1.1.
+- **Plus Jakarta Sans**, Copyright 2020 The Plus Jakarta Sans Project Authors, SIL OFL 1.1.
+- **JetBrains Mono**, Copyright 2020 The JetBrains Mono Project Authors, SIL OFL 1.1.
+- **Atkinson Hyperlegible**, Copyright 2020 Braille Institute of America, Inc., SIL OFL 1.1.
+
+The fonts in `fonts/` are subsets of the originals made for the web. None of the four declares a Reserved Font Name, so subsets may keep their names under the OFL. Each font's copyright notice and the full licence are in `LICENSES/`.
+
+## Names and marks
+
+"ScholarSky", "curios-stuff.org" and the Classic Aperture logo are not covered by any licence in this repository. Journal, publisher, institution and funder names are the property of their owners and appear only to identify them. Their appearance does not mean they endorse ScholarSky.

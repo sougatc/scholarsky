@@ -7,4 +7,6 @@ Self-hosted subsets used by ScholarSky and curios-stuff.org, all under the SIL O
 - JetBrains Mono (JetBrains): labels and numbers
 - Atkinson Hyperlegible (Braille Institute): easy-read option
 
+Licences: see [../LICENSES/](../LICENSES/README.md).
+
 `site-fonts.src.css` holds the `@font-face` rules; `scripts/build_preview.py` rewrites their paths for the preview.
