@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Email ScholarSky
-    url: mailto:help@curios-stuff.org?subject=ScholarSky%20feedback
-    about: For opt-outs, private matters or anything you would rather not post publicly.
+  - name: Email help@curios-stuff.org
+    url: https://github.com/sougatc/scholarsky#feedback
+    about: For opt-outs, private matters or anything you would rather not post publicly, email help@curios-stuff.org.
   - name: Open ScholarSky
     url: https://curios-stuff.org/resources/scholarsky/
     about: The live atlas.
