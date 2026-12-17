@@ -4,15 +4,24 @@ ScholarSky is a free, open atlas of 25 years (2000 to 2025) of research in the s
 
 Atlas: https://curios-stuff.org/resources/scholarsky/ · Overview: https://curios-stuff.org/resources/scholarsky/overview/
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install scholarsky --marketplace sougatc/scholarsky
+```
+
 ## What it contains
 
 - **MCP server** (`.mcp.json`): connects to `https://curios-stuff.org/api/scholarsky/mcp` (Streamable HTTP). No sign-in, no API key. Nine read-only tools: `search`, `get_topic`, `get_subject`, `topic_layer`, `get_entity`, `rank_topics`, `compare_topics`, `surprise_facts`, `about_scholarsky`. Nothing is written anywhere.
 - **Skill** (`skills/scholarsky/SKILL.md`): tells Claude how to use the tools, to credit "ScholarSky (curios-stuff.org), data from OpenAlex (CC0)" in every answer that uses them, and not to rank or judge individual researchers.
-- **Optional local server** (`server/scholarsky_mcp.py`): a small Python script (standard library only) for apps that run local stdio MCP servers. The plugin does not start it. It only relays each MCP message to the same endpoint and prints the reply.
 
 ## What it sends and fetches
 
-Each tool call sends the tool name and its arguments (for example a topic name) to curios-stuff.org and receives public research metadata back. Nothing else from your conversation is sent. The server keeps only anonymous usage counts (tool, client type, country, status, response time) for three months and never stores IP addresses or query text. Privacy policy: https://curios-stuff.org/privacy/
+Each tool call sends the tool name and its arguments (for example a topic name) to curios-stuff.org and receives public research metadata back. Nothing else from your conversation is sent. The server keeps only anonymous usage counts (tool, client type, country, status, response time) for three months and never stores IP addresses or query text. Privacy policy: https://curios-stuff.org/privacy/#scholarsky
+
+Apps that only run local stdio MCP servers can use the small relay script `local/scholarsky_mcp.py` in the repository (not part of this plugin).
 
 ## Example prompts
 

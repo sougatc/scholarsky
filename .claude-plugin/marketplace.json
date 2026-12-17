@@ -1,13 +1,13 @@
 {
   "name": "scholarsky",
   "owner": { "name": "Sougat Chakraborty", "email": "help@curios-stuff.org" },
-  "metadata": { "description": "ScholarSky: a global atlas for the humanities and social sciences, for Claude", "version": "3.3.1" },
+  "metadata": { "description": "ScholarSky: a global atlas for the humanities and social sciences, for Claude", "version": "3.3.2" },
   "plugins": [
     {
       "name": "scholarsky",
       "source": "./plugin",
       "description": "Ask about 1,523 research topics in the humanities and social sciences: growth, journals, scholars, institutions, funders and research profiles from OpenAlex, with credits built in.",
-      "version": "3.3.1",
+      "version": "3.3.2",
       "category": "research",
       "homepage": "https://curios-stuff.org/resources/scholarsky/"
     }

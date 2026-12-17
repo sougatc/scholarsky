@@ -5,7 +5,7 @@ Connect ScholarSky to Claude and other AI assistants through the [Model Context 
 | | |
 |---|---|
 | **Endpoint (remote, Streamable HTTP)** | `https://curios-stuff.org/api/scholarsky/mcp` |
-| **Local (stdio) server** | `plugin/server/scholarsky_mcp.py` (Python 3.8+, no packages) |
+| **Local (stdio) server** | `local/scholarsky_mcp.py` (Python 3.8+, no packages) |
 | **Claude Code plugin** | `sougatc/scholarsky` marketplace, plugin `scholarsky` |
 | **Cost** | Free, no key, read-only |
 
@@ -50,7 +50,7 @@ claude mcp add --transport http scholarsky https://curios-stuff.org/api/scholars
 
 ### Claude Desktop: local server (config file)
 
-Download `plugin/server/scholarsky_mcp.py`, then add to `claude_desktop_config.json` (Settings › Developer › Edit Config):
+Download `local/scholarsky_mcp.py`, then add to `claude_desktop_config.json` (Settings › Developer › Edit Config):
 
 ```json
 {
@@ -88,7 +88,7 @@ Use the Streamable HTTP endpoint above. The server is stateless and answers each
 ### Check it works
 
 ```bash
-python3 plugin/server/scholarsky_mcp.py --test migration
+python3 local/scholarsky_mcp.py --test migration
 ```
 
 ## Example prompts

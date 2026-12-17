@@ -125,7 +125,7 @@ ScholarSky is also a free API and an MCP server, so apps, notebooks and AI assis
 | **MCP server** | `https://curios-stuff.org/api/scholarsky/mcp` (Streamable HTTP), 9 read-only tools. [docs/MCP.md](docs/MCP.md) |
 | **Claude Code plugin** | `/plugin marketplace add sougatc/scholarsky` then `/plugin install scholarsky@scholarsky` |
 | **Claude (web, desktop, mobile)** | Add a custom connector with the MCP URL above |
-| **Claude Desktop, local** | Run `plugin/server/scholarsky_mcp.py` (Python, no packages) from `claude_desktop_config.json` |
+| **Claude Desktop, local** | Run `local/scholarsky_mcp.py` (Python, no packages) from `claude_desktop_config.json` |
 | **Cursor, VS Code** | Point an HTTP MCP server at the URL above ([setup](docs/MCP.md#set-up)) |
 | **Usage metrics** | Anonymous counts on Cloudflare, no IP addresses or query text. [docs/USAGE-METRICS.md](docs/USAGE-METRICS.md) |
 
