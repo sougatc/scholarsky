@@ -5,7 +5,7 @@ ScholarSky's own versions. The curios-stuff.org site has its own version numbers
 ## 3.3.3 | 18-12-2026 | 02:15 IST
 - **MCP argument descriptions:** every tool argument now has a one-line description (19 of 19, up from 5), so assistants know what each one takes, such as `layer`, `kind`, `metric`, `order` and `limit`. No change to tools, answers or limits.
 - **MCP Registry listing:** `server.json` now carries the square Aperture icon (`https://curios-stuff.org/images/brand/icon-512.png`, 512x512) and version 3.3.3. Rerun the "Publish to MCP Registry" workflow after merging to update the listing.
-- The Claude Code plugin stays at 3.3.2 (no change to its files; it connects to the same remote server).
+- **Plugin 3.3.3:** `plugin/README.md` rewritten without install commands or file and setting names (Anthropic's directory check refused 3.3.2 for "commands in the plugin's text"); links are plain Markdown links. Install steps stay in the main README and `docs/MCP.md`.
 
 ## 3.3.2 | 18-12-2026 | 01:32 IST
 - **MCP tool titles:** each tool's human-readable title is now also sent as `annotations.title`, which Anthropic's connector directory reads for its listing (the top-level `title` stays). No change to tools, answers or limits.
