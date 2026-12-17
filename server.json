@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sougatc/scholarsky",
+  "title": "ScholarSky",
+  "description": "Free, read-only atlas of 25 years of social science and humanities research, from OpenAlex.",
+  "repository": {
+    "url": "https://github.com/sougatc/scholarsky",
+    "source": "github"
+  },
+  "websiteUrl": "https://curios-stuff.org/resources/scholarsky/overview/",
+  "version": "3.3.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://curios-stuff.org/api/scholarsky/mcp"
+    }
+  ]
+}
