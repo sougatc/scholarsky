@@ -8,6 +8,7 @@ ScholarSky's own versions. The curios-stuff.org site has its own version numbers
 - Identical GET answers are served from Cloudflare's edge cache for an hour, so a burst of the same request does no work in the Worker.
 - The private stats key is compared in constant time.
 - Tests: `node worker/test/limits.mjs`. Docs: "Fair use and limits" in `docs/API.md`.
+- **Plugin (18-12-2026):** the plugin and marketplace manifests now say 3.3.1, and `plugin/README.md` describes what the plugin contains, sends and keeps, with example prompts and the privacy policy link, ready for Anthropic's plugin directory.
 
 ## 3.3 | 16-12-2026 | 13:58 IST
 - **API:** a free, read-only REST API at `https://curios-stuff.org/api/scholarsky/v1` (topics, subjects, journals, scholars, institutions, publishers, search, rank, compare, facts, files), built from pre-split files by `api/build_api.py` and served by the Cloudflare Worker in `worker/`. Every response carries a credit block; credit is a condition of use.
