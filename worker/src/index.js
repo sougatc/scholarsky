@@ -171,7 +171,7 @@ const TOOLS = [
     inputSchema: S({ topics: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 6 } }, ['topics']) },
   { name: 'surprise_facts', title: 'Surprise facts', description: 'Random verified facts computed from the data, optionally of one kind (Growing, Shrinking, Biggest, Bridge, Keyword rising, Universe and more).',
     inputSchema: S({ kind: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 25, default: 5 } }) },
-  { name: 'about_scholarsky', title: 'About ScholarSky', description: 'Scope, data source, licence, the required credit line, how to cite and the disclaimer. Call this before presenting results about people or rankings.',
+  { name: 'about_scholarsky', title: 'About ScholarSky', description: 'Scope, data source, licence, the required credit line, how to cite, and the disclaimer on what the lists about people and rankings do and do not show.',
     inputSchema: S({}) },
 ];
 const RO = { readOnlyHint: true, openWorldHint: false };
