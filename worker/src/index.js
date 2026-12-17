@@ -9,7 +9,7 @@
 
 const PREFIX = '/api/scholarsky';
 const DATA = '/data/scholarsky/api/v1/';
-const VERSION = '3.3.2';
+const VERSION = '3.3.3';
 const DOCS = 'https://github.com/sougatc/scholarsky/blob/main/docs/API.md';
 const DISCLAIMER = 'For exploring, not for judging: lists show activity (papers recorded in OpenAlex), not merit, and must not be used to rank, hire, promote, fund or evaluate people or organisations. Data: OpenAlex (CC0), retrieved 16 Dec 2026.';
 const CREDIT = {
@@ -156,21 +156,21 @@ const ABOUT = {
 const S = (props, req = []) => ({ type: 'object', properties: props, required: req, additionalProperties: false });
 const TOOLS = [
   { name: 'search', title: 'Search ScholarSky', description: 'Find topics, subjects, keywords, journals, scholars, institutions, publishers or funders in ScholarSky by name. Accent and punctuation insensitive. Returns matching names with their OpenAlex ids.',
-    inputSchema: S({ query: { type: 'string', description: 'Words to look for, e.g. "migration" or "Journal of Cleaner Production"' }, type: { type: 'string', enum: Object.keys(TYPE_RANK), description: 'Optional: only this kind' }, limit: { type: 'integer', minimum: 1, maximum: 25, default: 10 } }, ['query']) },
+    inputSchema: S({ query: { type: 'string', description: 'Words to look for, e.g. "migration" or "Journal of Cleaner Production"' }, type: { type: 'string', enum: Object.keys(TYPE_RANK), description: 'Optional: only results of this kind (topic, subject, keyword, journal, scholar, institution, publisher or funder)' }, limit: { type: 'integer', minimum: 1, maximum: 25, default: 10, description: 'Most results to return (1-25, default 10)' } }, ['query']) },
   { name: 'get_topic', title: 'Get a research topic', description: 'Everything ScholarSky holds on one topic: description, papers per year 2000-2025, growth, citations, open access, keywords, related topics, leading journals, scholars, institutions, publishers, funders and its research profile. Accepts an OpenAlex topic id (T10216) or a name.',
     inputSchema: S({ topic: { type: 'string', description: 'OpenAlex topic id like T10216, or a topic name' } }, ['topic']) },
   { name: 'get_subject', title: 'Get a subject', description: 'One of the 58 social science and humanities subjects (e.g. Sociology and Political Science): totals, years, its topics, leading journals, scholars, institutions and research profile. Accepts a 4-digit OpenAlex subfield id or a name.',
-    inputSchema: S({ subject: { type: 'string' } }, ['subject']) },
+    inputSchema: S({ subject: { type: 'string', description: 'A 4-digit OpenAlex subfield id like 3312, or a subject name like "Sociology and Political Science"' } }, ['subject']) },
   { name: 'topic_layer', title: 'List journals, scholars, institutions, publishers or funders', description: 'The most active journals, scholars, institutions, publishers or funders in a topic or subject, 2015-2025, with their OpenAlex profiles. Lists show activity, not quality.',
-    inputSchema: S({ topic: { type: 'string', description: 'Topic id or name, or a 4-digit subject id' }, layer: { type: 'string', enum: ['journals', 'scholars', 'institutions', 'publishers', 'funders'] }, limit: { type: 'integer', minimum: 1, maximum: 12, default: 10 } }, ['topic', 'layer']) },
+    inputSchema: S({ topic: { type: 'string', description: 'Topic id or name, or a 4-digit subject id' }, layer: { type: 'string', enum: ['journals', 'scholars', 'institutions', 'publishers', 'funders'], description: 'Which list to return' }, limit: { type: 'integer', minimum: 1, maximum: 12, default: 10, description: 'Most entries to return (1-12, default 10)' } }, ['topic', 'layer']) },
   { name: 'get_entity', title: 'Get a journal, scholar, institution or publisher', description: 'Profile of a journal, scholar, institution or publisher listed in ScholarSky, and the topics and subjects where it is among the most active. Accepts an OpenAlex id (S..., A..., I..., P...) or a name.',
-    inputSchema: S({ kind: { type: 'string', enum: ['journal', 'scholar', 'institution', 'publisher'] }, id_or_name: { type: 'string' } }, ['kind', 'id_or_name']) },
+    inputSchema: S({ kind: { type: 'string', enum: ['journal', 'scholar', 'institution', 'publisher'], description: 'What kind of entity to look up' }, id_or_name: { type: 'string', description: 'An OpenAlex id (S..., A..., I... or P...) or a name' } }, ['kind', 'id_or_name']) },
   { name: 'rank_topics', title: 'Rank topics', description: 'Order topics by papers in 2025, growth (2022-25 vs 2015-18), citations per paper or open access share, optionally within a field or subject.',
-    inputSchema: S({ metric: { type: 'string', enum: METRICS, default: 'papers_2025' }, field: { type: 'string' }, subject: { type: 'string' }, order: { type: 'string', enum: ['desc', 'asc'], default: 'desc' }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 }, min_papers: { type: 'integer', minimum: 0, description: 'Minimum size: for growth, papers a year in 2015-18 (default 200, so tiny starting points do not dominate); otherwise papers in 2025 (default 0)' } }) },
+    inputSchema: S({ metric: { type: 'string', enum: METRICS, default: 'papers_2025', description: 'What to order by: papers in 2025, growth (2022-25 vs 2015-18), citations per paper or open access share' }, field: { type: 'string', description: 'Optional: only topics in this OpenAlex field, e.g. "Social Sciences" or "Arts and Humanities"' }, subject: { type: 'string', description: 'Optional: only topics in this subject, by 4-digit id or name' }, order: { type: 'string', enum: ['desc', 'asc'], default: 'desc', description: 'desc for highest first, asc for lowest first' }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: 'Most topics to return (1-100, default 20)' }, min_papers: { type: 'integer', minimum: 0, description: 'Minimum size: for growth, papers a year in 2015-18 (default 200, so tiny starting points do not dominate); otherwise papers in 2025 (default 0)' } }) },
   { name: 'compare_topics', title: 'Compare topics', description: 'Side-by-side numbers for two to six topics.',
-    inputSchema: S({ topics: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 6 } }, ['topics']) },
+    inputSchema: S({ topics: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 6, description: 'Two to six topics, each an OpenAlex topic id like T10216 or a topic name' } }, ['topics']) },
   { name: 'surprise_facts', title: 'Surprise facts', description: 'Random verified facts computed from the data, optionally of one kind (Growing, Shrinking, Biggest, Bridge, Keyword rising, Universe and more).',
-    inputSchema: S({ kind: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 25, default: 5 } }) },
+    inputSchema: S({ kind: { type: 'string', description: 'Optional: only facts of this kind, e.g. Growing, Shrinking, Biggest, Bridge, Peaked, New, Most cited, Open access, Keyword rising, Keyword fading or Universe' }, limit: { type: 'integer', minimum: 1, maximum: 25, default: 5, description: 'How many facts to return (1-25, default 5)' } }) },
   { name: 'about_scholarsky', title: 'About ScholarSky', description: 'Scope, data source, licence, the required credit line, how to cite, and the disclaimer on what the lists about people and rankings do and do not show.',
     inputSchema: S({}) },
 ];
