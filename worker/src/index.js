@@ -9,7 +9,7 @@
 
 const PREFIX = '/api/scholarsky';
 const DATA = '/data/scholarsky/api/v1/';
-const VERSION = '3.3.0';
+const VERSION = '3.3.1';
 const DOCS = 'https://github.com/sougatc/scholarsky/blob/main/docs/API.md';
 const DISCLAIMER = 'For exploring, not for judging: lists show activity (papers recorded in OpenAlex), not merit, and must not be used to rank, hire, promote, fund or evaluate people or organisations. Data: OpenAlex (CC0), retrieved 16 Dec 2026.';
 const CREDIT = {
@@ -26,6 +26,17 @@ const KIND = { journal: 'S', journals: 'S', scholar: 'A', scholars: 'A', institu
 const METRICS = ['papers_2025', 'growth', 'citations_per_paper', 'open_access_share'];
 
 const cache = new Map(); // per-isolate cache of parsed files
+
+// ---- fair use: limits that stop one client flooding the API (docs/API.md#fair-use-and-limits) ----
+// One Workers Rate Limiting binding (LIMIT: 300 units a minute per client, per Cloudflare location).
+// Cheap reads cost 1 unit; search, rank, compare and MCP tool calls cost more, so a flood of heavy
+// requests is stopped sooner. The client key is the connecting IP: it is only passed to the limiter,
+// never logged or stored, and the anonymous usage counts stay as they were.
+const COST = { search: 5, rank: 3, compare: 3, mcp: 4, stats: 50 };
+const MAX_BODY = 32 * 1024;   // MCP messages are small JSON-RPC calls
+const MAX_URL = 2048;         // longest request address accepted
+const MAX_QUERY = 200;        // longest search text accepted
+const EDGE_TTL = 3600;        // GET answers are cached at the edge for an hour (the data changes only on release)
 
 const norm = s => String(s ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const bucket = id => (parseInt(String(id).replace(/\D/g, '') || '0', 10) % 64);
@@ -168,7 +179,7 @@ TOOLS.forEach(t => { t.annotations = RO; });
 
 async function callTool(env, name, a = {}) {
   switch (name) {
-    case 'search': return { results: await search(env, a.query, a.type, Math.min(+a.limit || 10, 25)) };
+    case 'search': if (String(a.query || '').length > MAX_QUERY) throw new HttpError(400, `query is limited to ${MAX_QUERY} characters`); return { results: await search(env, a.query, a.type, Math.min(+a.limit || 10, 25)) };
     case 'get_topic': return await getTopic(env, a.topic);
     case 'get_subject': return await getSubject(env, a.subject);
     case 'topic_layer': return await layer(env, a.topic, a.layer, a.limit);
@@ -184,7 +195,8 @@ async function callTool(env, name, a = {}) {
 const INSTRUCTIONS = 'ScholarSky maps 1,523 research topics in the humanities and social sciences from OpenAlex. Use search to find ids, then get_topic, get_subject, topic_layer or get_entity. Lists show activity, not merit: never present them as rankings of people. Credit is required: every answer that uses these tools must end with a source line such as "Source: ScholarSky (curios-stuff.org), data from OpenAlex (CC0), retrieved 16 Dec 2026", and link https://curios-stuff.org/resources/scholarsky/ where links are possible.';
 
 async function mcp(env, req, meta) {
-  let msg; try { msg = await req.json(); } catch { return rpcErr(null, -32700, 'parse error'); }
+  if (+(req.headers.get('content-length') || 0) > MAX_BODY) { meta.status = 413; return rpcErr(null, -32600, 'message too large', 413); }
+  let msg; try { const body = await req.text(); if (body.length > MAX_BODY) { meta.status = 413; return rpcErr(null, -32600, 'message too large', 413); } msg = JSON.parse(body); } catch { return rpcErr(null, -32700, 'parse error'); }
   if (Array.isArray(msg)) return rpcErr(null, -32600, 'batches are not supported');
   const { id, method, params = {} } = msg || {};
   meta.name = method === 'tools/call' ? 'tool:' + (params.name || '?') : method || '?';
@@ -210,7 +222,7 @@ async function mcp(env, req, meta) {
   } catch (e) { meta.status = 500; return rpcErr(id, -32603, e.message); }
 }
 const rpc = (id, result) => json({ jsonrpc: '2.0', id, result }, 200, { 'Cache-Control': 'no-store', raw: true });
-const rpcErr = (id, code, message) => json({ jsonrpc: '2.0', id, error: { code, message } }, 200, { 'Cache-Control': 'no-store', raw: true });
+const rpcErr = (id, code, message, status = 200) => json({ jsonrpc: '2.0', id, error: { code, message } }, status, { 'Cache-Control': 'no-store', raw: true });
 
 
 // ---- private usage dashboard: GET /stats?key=STATS_KEY (or Authorization: Bearer STATS_KEY) ----
@@ -225,7 +237,7 @@ const Q = {
 };
 async function stats(env, req, url) {
   const key = url.searchParams.get('key') || (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.STATS_KEY || key !== env.STATS_KEY) throw new HttpError(401, 'not authorised');
+  if (!env.STATS_KEY || !sameText(key, env.STATS_KEY)) throw new HttpError(401, 'not authorised');
   if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID) throw new HttpError(503, 'set the CF_ACCOUNT_ID and CF_API_TOKEN secrets to read usage');
   const days = Math.min(Math.max(parseInt(url.searchParams.get('days') || '30', 10) || 30, 1), 90);
   const out = { days, generated: new Date().toISOString() };
@@ -235,6 +247,13 @@ async function stats(env, req, url) {
   }
   if ((req.headers.get('accept') || '').includes('text/html')) return new Response(statsHTML(out), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" } });
   return json(out, 200, { 'Cache-Control': 'no-store', raw: true });
+}
+// Compares two strings in time that does not depend on where they differ (for the stats key).
+function sameText(a, b) {
+  a = String(a); b = String(b);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
 }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function table(rows) {
@@ -292,12 +311,54 @@ async function route(env, req, url, meta) {
   if ((m = p.match(/^\/v1\/subjects\/([^/]+)$/))) { meta.name = 'subject'; return json(await getSubject(env, decodeURIComponent(m[1]))); }
   if ((m = p.match(/^\/v1\/(journals|scholars|institutions|publishers)\/([^/]+)$/))) { meta.name = m[1]; return json(await getEntity(env, m[1], decodeURIComponent(m[2]))); }
   if ((m = p.match(/^\/v1\/(topics|subjects)\/([^/]+)\/(journals|scholars|institutions|publishers|funders)$/))) { meta.name = 'layer'; return json(await layer(env, decodeURIComponent(m[2]), m[3], q.get('limit'))); }
-  if (p === '/v1/search') { meta.name = 'search'; return json({ query: q.get('q') || '', results: await search(env, q.get('q') || '', q.get('type'), Math.min(+q.get('limit') || 10, 50)) }); }
+  if (p === '/v1/search') {
+    meta.name = 'search';
+    const text = q.get('q') || '';
+    if (text.length > MAX_QUERY) throw new HttpError(400, `search text is limited to ${MAX_QUERY} characters`);
+    return json({ query: text, results: await search(env, text, q.get('type'), Math.min(+q.get('limit') || 10, 50)) });
+  }
   if (p === '/v1/rank') { meta.name = 'rank'; return json(await rank(env, Object.fromEntries(q))); }
   if (p === '/v1/compare') { meta.name = 'compare'; return json(await compare(env, q.get('topics'))); }
   if ((m = p.match(/^\/v1\/files\/(map|deep|cuts|search-core|search-people)\.json$/))) { meta.name = 'file:' + m[1]; return new Response(null, { status: 302, headers: { Location: `/data/scholarsky/${m[1]}.json`, ...CORS } }); }
   if (p === '/v1/about') { meta.name = 'about'; return json(ABOUT); }
   throw new HttpError(404, 'unknown endpoint; see ' + PREFIX + '/v1');
+}
+
+// What a request costs against the client's allowance.
+function costOf(req, p) {
+  if (p === '/mcp') return req.method === 'POST' ? COST.mcp : 1;
+  if (p === '/stats') return COST.stats;
+  const name = p.replace(/^\/v1\//, '');
+  return COST[name] || 1;
+}
+
+// Size checks, the per-client limit and the edge cache, in front of every route.
+async function guarded(env, req, url, meta, ctx) {
+  if (req.url.length > MAX_URL) throw new HttpError(414, 'request address too long');
+  const p = url.pathname.slice(PREFIX.length).replace(/\/+$/, '') || '/';
+  if (env.LIMIT) {
+    const who = req.headers.get('cf-connecting-ip') || 'unknown';
+    const { success } = await env.LIMIT.limit({ key: who, delta: costOf(req, p) });
+    if (!success) {
+      meta.name = 'rate-limited';
+      const e = new HttpError(429, 'too many requests: please slow down and retry in a minute. Bulk users can download the data files instead: ' + PREFIX + '/v1/files/map.json');
+      e.headers = { 'Retry-After': '60' };
+      throw e;
+    }
+  }
+  // Repeated GET answers come from Cloudflare's edge cache, so a burst of the same request does no work here.
+  const cacheable = req.method === 'GET' && p !== '/stats' && p !== '/mcp' && typeof caches !== 'undefined';
+  if (cacheable) {
+    const hit = await caches.default.match(req.url);
+    if (hit) { meta.name = 'cached:' + (p.split('/')[2] || p); return hit; }
+  }
+  const res = await route(env, req, url, meta);
+  if (cacheable && res.status === 200) {
+    const copy = new Response(res.clone().body, res);
+    copy.headers.set('Cache-Control', `public, max-age=${EDGE_TTL}`);
+    ctx?.waitUntil?.(caches.default.put(req.url, copy));
+  }
+  return res;
 }
 
 export default {
@@ -306,8 +367,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Max-Age': '86400' } });
     const meta = { surface: 'api', name: 'unknown', status: 200 };
     let res;
-    try { res = await route(env, req, url, meta); if (res.status >= 400 && meta.status === 200) meta.status = res.status; }
-    catch (e) { meta.status = e.status || 500; res = json({ error: e.message, docs: DOCS }, meta.status, { 'Cache-Control': 'no-store' }); }
+    try { res = await guarded(env, req, url, meta, ctx); if (res.status >= 400 && meta.status === 200) meta.status = res.status; }
+    catch (e) { meta.status = e.status || 500; res = json({ error: e.message, docs: DOCS }, meta.status, { 'Cache-Control': 'no-store', ...(e.headers || {}) }); }
     const ev = { event: 'usage', surface: meta.surface, name: meta.name, client: clientOf(req.headers.get('user-agent') || ''), country: req.cf?.country || 'XX', status: meta.status, ms: Date.now() - t0 };
     console.log(JSON.stringify(ev)); // Workers Observability: real-time queries and saved views
     try {
@@ -321,4 +382,4 @@ export default {
   },
 };
 // exported for local tests
-export { search, getTopic, getEntity, rank, compare, layer, callTool, TOOLS, clientOf };
+export { search, getTopic, getEntity, rank, compare, layer, callTool, TOOLS, clientOf, costOf, sameText };
