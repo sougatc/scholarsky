@@ -8,7 +8,9 @@
 1,523 research topics as a 3D sky you can explore, with the journals, publishers, scholars, institutions and funders behind each one.</p>
 
 <p align="center">
-  <a href="https://curios-stuff.org/resources/scholarsky/"><b>Open ScholarSky →</b></a>
+  <a href="https://curios-stuff.org/resources/scholarsky/"><b>Open ScholarSky →</b></a><br>
+  <a href="https://curios-stuff.org/resources/scholarsky/overview/">Overview and launch page</a> &nbsp;·&nbsp;
+  <a href="https://curios-stuff.org/notes/scholarsky-launch/">Launch story: "We mapped the social sciences and humanities as a sky"</a>
 </p>
 
 <p align="center">
@@ -143,6 +145,8 @@ ScholarSky was built in one day, on 16 December 2026, by [Sougat Chakraborty](ht
 | 12:56 | ScholarSky 3.2: search, data corrections, usability fixes from AI-agent testing |
 | 13:58 | ScholarSky 3.3: public API and MCP server |
 | 15:52 | Launch film rendered |
+
+The full story, with links to the numbers and what the data misses, is in the launch note on curios-stuff.org: [We mapped the social sciences and humanities as a sky](https://curios-stuff.org/notes/scholarsky-launch/). The [overview page](https://curios-stuff.org/resources/scholarsky/overview/) lets you ask the sky a question and find your own field.
 
 **What it took:** about 4,700 lines of code and under $5 of [OpenAlex](https://openalex.org) API credit. Usability testing was done by groups of AI agents working in parallel, and every fix was reviewed before release.
 
