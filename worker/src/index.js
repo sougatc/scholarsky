@@ -9,7 +9,7 @@
 
 const PREFIX = '/api/scholarsky';
 const DATA = '/data/scholarsky/api/v1/';
-const VERSION = '3.3.1';
+const VERSION = '3.3.2';
 const DOCS = 'https://github.com/sougatc/scholarsky/blob/main/docs/API.md';
 const DISCLAIMER = 'For exploring, not for judging: lists show activity (papers recorded in OpenAlex), not merit, and must not be used to rank, hire, promote, fund or evaluate people or organisations. Data: OpenAlex (CC0), retrieved 16 Dec 2026.';
 const CREDIT = {
@@ -175,7 +175,7 @@ const TOOLS = [
     inputSchema: S({}) },
 ];
 const RO = { readOnlyHint: true, openWorldHint: false };
-TOOLS.forEach(t => { t.annotations = RO; });
+TOOLS.forEach(t => { t.annotations = { title: t.title, ...RO }; });
 
 async function callTool(env, name, a = {}) {
   switch (name) {
