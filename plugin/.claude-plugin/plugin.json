@@ -1,7 +1,7 @@
 {
   "name": "scholarsky",
   "displayName": "ScholarSky",
-  "version": "3.3.2",
+  "version": "3.3.3",
   "description": "ScholarSky for Claude: search and explore 1,523 humanities and social science topics from OpenAlex (topics, subjects, journals, scholars, institutions, publishers, funders, research profiles), with the required credit line built in.",
   "author": {
     "name": "Sougat Chakraborty",
