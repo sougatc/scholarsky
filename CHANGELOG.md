@@ -2,6 +2,10 @@
 
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
+## 3.3.2 | 18-12-2026 | 01:32 IST
+- **MCP tool titles:** each tool's human-readable title is now also sent as `annotations.title`, which Anthropic's connector directory reads for its listing (the top-level `title` stays). No change to tools, answers or limits.
+- Tool descriptions now only say what each tool does and returns (directory rule: no instructions about model behaviour or other tools): `about_scholarsky` no longer says when to call it, and `search` no longer points to "the other tools".
+
 ## 3.3.1 | 17-12-2026 | 23:58 IST
 - **API and MCP fair-use limits:** a per-client allowance of 300 units a minute through a Workers Rate Limiting binding (`LIMIT` in `worker/wrangler.jsonc`), with heavier calls (search 5, rank and compare 3, MCP 4) costing more; over the limit returns 429 with `Retry-After`. The client IP is only passed to the limiter, never logged or stored.
 - Size caps: search text 200 characters (400), request address 2,048 characters (414), MCP message 32 KB (413).
