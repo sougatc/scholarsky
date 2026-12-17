@@ -74,7 +74,17 @@ Shares are fractions between 0 and 1. Growth is the change in average papers a y
 
 ### Errors
 
-Errors return a JSON body `{ "error": "...", "docs": "..." }` with HTTP 400 (bad parameter), 404 (not found) or 502 (data temporarily unavailable).
+Errors return a JSON body `{ "error": "...", "docs": "..." }` with HTTP 400 (bad parameter or search text over 200 characters), 404 (not found), 413 (MCP message over 32 KB), 414 (address over 2,048 characters), 429 (too many requests, see below) or 502 (data temporarily unavailable).
+
+## Fair use and limits
+
+The API and the MCP server are free, so a few limits stop one client from flooding them and slowing them down for everyone else.
+
+- **Allowance:** each client (by connecting IP address) gets **300 units a minute**. A simple read costs 1 unit; `search` costs 5, `rank` and `compare` 3, and each MCP message 4. That is up to 300 topic or entity reads, or 60 searches, a minute: far more than a person or an AI assistant needs.
+- **Over the limit:** the answer is HTTP **429** with a `Retry-After: 60` header. Wait a minute and carry on. The address is used only to count the allowance; it is never logged or stored.
+- **Sizes:** search text up to 200 characters, request addresses up to 2,048 characters, MCP messages up to 32 KB.
+- **Caching:** identical GET requests are answered from Cloudflare's edge cache for an hour (the data changes only when a new version is released).
+- **Bulk work:** download the full files from `/v1/files/` once instead of crawling every endpoint.
 
 ## Terms of use and credit
 
@@ -82,7 +92,7 @@ The data itself is CC0, from OpenAlex. Using **this API or the MCP server** is f
 
 - **Short credit:** `Source: ScholarSky (curios-stuff.org), data from OpenAlex (CC0), retrieved 16 Dec 2026.` Link https://curios-stuff.org/resources/scholarsky/ where links are possible.
 - **Academic citation:** Chakraborty, S. (2026). *ScholarSky: a global atlas for the humanities and social sciences* (v3.3). curios-stuff.org. https://curios-stuff.org/resources/scholarsky/ and Priem, J., Piwowar, H., and Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
-- **Fair use of the service:** cache what you fetch, keep automated traffic modest (a few requests a second), and for bulk work download the full files from `/v1/files/` instead of crawling every endpoint.
+- **Fair use of the service:** cache what you fetch, keep automated traffic modest (see [Fair use and limits](#fair-use-and-limits)), and for bulk work download the full files from `/v1/files/` instead of crawling every endpoint.
 - **People:** lists show activity, not merit. Do not use them to rank, hire, promote, fund or evaluate people or organisations, and do not present them as league tables. See the [Disclaimer](../DISCLAIMER.md).
 - The service is provided as is, without warranty, and may change or be paused. Breaking changes will get a new version path (`/v2`).
 

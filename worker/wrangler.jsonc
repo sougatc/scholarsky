@@ -16,6 +16,11 @@
     { "binding": "USAGE", "dataset": "scholarsky_usage" }
   ],
   "observability": { "enabled": true },
+  // Fair use: 300 units a minute per client (by connecting IP, not stored), per Cloudflare location.
+  // Reads cost 1, rank and compare 3, MCP tool calls 4, search 5. See docs/API.md#fair-use-and-limits.
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "3301", "simple": { "limit": 300, "period": 60 } }
+  ],
   // Secrets for the private dashboard at /api/scholarsky/stats (set with `wrangler secret put`):
   //   STATS_KEY      any long random string
   //   CF_ACCOUNT_ID  the Cloudflare account id

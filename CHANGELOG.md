@@ -2,6 +2,13 @@
 
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
+## 3.3.1 | 17-12-2026 | 23:58 IST
+- **API and MCP fair-use limits:** a per-client allowance of 300 units a minute through a Workers Rate Limiting binding (`LIMIT` in `worker/wrangler.jsonc`), with heavier calls (search 5, rank and compare 3, MCP 4) costing more; over the limit returns 429 with `Retry-After`. The client IP is only passed to the limiter, never logged or stored.
+- Size caps: search text 200 characters (400), request address 2,048 characters (414), MCP message 32 KB (413).
+- Identical GET answers are served from Cloudflare's edge cache for an hour, so a burst of the same request does no work in the Worker.
+- The private stats key is compared in constant time.
+- Tests: `node worker/test/limits.mjs`. Docs: "Fair use and limits" in `docs/API.md`.
+
 ## 3.3 | 16-12-2026 | 13:58 IST
 - **API:** a free, read-only REST API at `https://curios-stuff.org/api/scholarsky/v1` (topics, subjects, journals, scholars, institutions, publishers, search, rank, compare, facts, files), built from pre-split files by `api/build_api.py` and served by the Cloudflare Worker in `worker/`. Every response carries a credit block; credit is a condition of use.
 - **MCP server:** `https://curios-stuff.org/api/scholarsky/mcp` (Streamable HTTP) with 9 read-only tools; a no-dependency local stdio server (`plugin/server/scholarsky_mcp.py`); a Claude Code plugin and marketplace (`.claude-plugin/`, `plugin/`) with a skill on crediting and fair wording about people. Tested with the official MCP Python client.

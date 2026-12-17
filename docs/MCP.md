@@ -106,6 +106,8 @@ Using the MCP server is free on one condition: answers that use it must credit *
 
 Lists show who published most on a topic, not who is best. Assistants should say "among the most active", never present people as a ranking, and note that the atlas quartile is not an official Scimago or Clarivate quartile. Full terms: [API.md › Terms of use and credit](API.md#terms-of-use-and-credit) and the [Disclaimer](../DISCLAIMER.md).
 
+Fair use: each client gets 300 units a minute (an MCP message costs 4, so about 75 tool calls a minute) and messages up to 32 KB. Over the limit the server answers HTTP 429 with `Retry-After: 60`. See [API.md › Fair use and limits](API.md#fair-use-and-limits).
+
 ## Privacy
 
-Calls are counted anonymously (tool name, client family, country, status and time); no IP addresses and no query text are stored. See [USAGE-METRICS.md](USAGE-METRICS.md).
+Calls are counted anonymously (tool name, client family, country, status and time); no IP addresses and no query text are stored (the address is passed to the rate limiter only, to count the allowance). See [USAGE-METRICS.md](USAGE-METRICS.md).
