@@ -5,6 +5,7 @@ ScholarSky's own versions. The curios-stuff.org site has its own version numbers
 ## 3.3.2 | 18-12-2026 | 01:32 IST
 - **MCP tool titles:** each tool's human-readable title is now also sent as `annotations.title`, which Anthropic's connector directory reads for its listing (the top-level `title` stays). No change to tools, answers or limits.
 - Tool descriptions now only say what each tool does and returns (directory rule: no instructions about model behaviour or other tools): `about_scholarsky` no longer says when to call it, and `search` no longer points to "the other tools".
+- **Plugin 3.3.2, ready for Anthropic's plugin directory:** the optional local relay script moved from `plugin/server/` to `local/scholarsky_mcp.py` (the directory accepts no scripts in plugins from unverified organisations); the plugin connects to the remote server only, as before. Added a square plugin icon (`plugin/.claude-plugin/icon.png`, the Aperture mark) and `privacyPolicyUrl` in `plugin.json`.
 
 ## 3.3.1 | 17-12-2026 | 23:58 IST
 - **API and MCP fair-use limits:** a per-client allowance of 300 units a minute through a Workers Rate Limiting binding (`LIMIT` in `worker/wrangler.jsonc`), with heavier calls (search 5, rank and compare 3, MCP 4) costing more; over the limit returns 429 with `Retry-After`. The client IP is only passed to the limiter, never logged or stored.
@@ -16,7 +17,7 @@ ScholarSky's own versions. The curios-stuff.org site has its own version numbers
 
 ## 3.3 | 16-12-2026 | 13:58 IST
 - **API:** a free, read-only REST API at `https://curios-stuff.org/api/scholarsky/v1` (topics, subjects, journals, scholars, institutions, publishers, search, rank, compare, facts, files), built from pre-split files by `api/build_api.py` and served by the Cloudflare Worker in `worker/`. Every response carries a credit block; credit is a condition of use.
-- **MCP server:** `https://curios-stuff.org/api/scholarsky/mcp` (Streamable HTTP) with 9 read-only tools; a no-dependency local stdio server (`plugin/server/scholarsky_mcp.py`); a Claude Code plugin and marketplace (`.claude-plugin/`, `plugin/`) with a skill on crediting and fair wording about people. Tested with the official MCP Python client.
+- **MCP server:** `https://curios-stuff.org/api/scholarsky/mcp` (Streamable HTTP) with 9 read-only tools; a no-dependency local stdio server (`local/scholarsky_mcp.py`); a Claude Code plugin and marketplace (`.claude-plugin/`, `plugin/`) with a skill on crediting and fair wording about people. Tested with the official MCP Python client.
 - **Usage metrics:** anonymous counts in Workers Analytics Engine (`scholarsky_usage`) and Workers Observability, a private stats page and `scripts/usage_report.py`. No IP addresses or query text.
 - Growth rankings skip topics with fewer than 200 papers a year in 2015-18. Short links `#s=t123` open a topic card.
 - Docs: `docs/API.md`, `docs/MCP.md`, `docs/USAGE-METRICS.md`.
