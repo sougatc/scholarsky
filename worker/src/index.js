@@ -155,7 +155,7 @@ const ABOUT = {
 // ---- MCP ----
 const S = (props, req = []) => ({ type: 'object', properties: props, required: req, additionalProperties: false });
 const TOOLS = [
-  { name: 'search', title: 'Search ScholarSky', description: 'Find topics, subjects, keywords, journals, scholars, institutions, publishers or funders in ScholarSky by name. Accent and punctuation insensitive. Returns ids to use with the other tools.',
+  { name: 'search', title: 'Search ScholarSky', description: 'Find topics, subjects, keywords, journals, scholars, institutions, publishers or funders in ScholarSky by name. Accent and punctuation insensitive. Returns matching names with their OpenAlex ids.',
     inputSchema: S({ query: { type: 'string', description: 'Words to look for, e.g. "migration" or "Journal of Cleaner Production"' }, type: { type: 'string', enum: Object.keys(TYPE_RANK), description: 'Optional: only this kind' }, limit: { type: 'integer', minimum: 1, maximum: 25, default: 10 } }, ['query']) },
   { name: 'get_topic', title: 'Get a research topic', description: 'Everything ScholarSky holds on one topic: description, papers per year 2000-2025, growth, citations, open access, keywords, related topics, leading journals, scholars, institutions, publishers, funders and its research profile. Accepts an OpenAlex topic id (T10216) or a name.',
     inputSchema: S({ topic: { type: 'string', description: 'OpenAlex topic id like T10216, or a topic name' } }, ['topic']) },
