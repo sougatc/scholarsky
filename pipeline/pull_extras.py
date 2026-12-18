@@ -198,7 +198,7 @@ def openaire_auth():
             return {'Authorization': 'Bearer ' + TOKEN['tok']}
         cid, sec = os.environ.get('OPENAIRE_CLIENT_ID'), os.environ.get('OPENAIRE_CLIENT_SECRET')
         basic = base64.b64encode(f'{cid}:{sec}'.encode()).decode()
-        req = urllib.request.Request('https://aai.openaire.eu/oidc/token', data=b'grant_type=client_credentials',
+        req = urllib.request.Request('https://aai.openaire.eu/auth/realms/openaire/protocol/openid-connect/token', data=b'grant_type=client_credentials',
                                      headers={'Authorization': 'Basic ' + basic, 'User-Agent': UA,
                                               'Content-Type': 'application/x-www-form-urlencoded'})
         try:
