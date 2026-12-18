@@ -634,14 +634,14 @@ let DEEP = null, deepP = null;
 let SCILIT = null, scilitP = null;
 const loadScilit = () => scilitP || (scilitP = fetch(BASE + 'scilit-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { SCILIT = d || {}; }));
 // Optional extras (data/extras.json, built by pipeline/build_extras.py): Norwegian Register level (CC BY 4.0),
-// Crossref/Retraction Watch notices and ROR (CC0). Labelled where shown; never ranked, counted or charted.
+// retracted-paper counts (OpenAlex, from Retraction Watch) and ROR (CC0). Labelled where shown; never ranked, counted or charted.
 let EXTRAS = null, extrasP = null;
 const loadExtras = () => extrasP || (extrasP = fetch(BASE + 'extras.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { EXTRAS = d || {}; }));
 const xS = id => (EXTRAS && EXTRAS.S && EXTRAS.S[id]) || {}, xI = id => (EXTRAS && EXTRAS.I && EXTRAS.I[id]) || null;
 const NRURL = 'https://kanalregister.hkdir.no/en/tidsskrift?id=';
 const nrBadge = id => { const nr = xS(id).nr; return nr ? `<a class="xb" href="${NRURL}${encodeURIComponent(nr[0])}" target="_blank" rel="noopener" title="Norwegian Register for Scientific Journals, Series and Publishers (HK-dir), level for ${nr[2]}. CC BY 4.0">Norwegian level ${esc(nr[1] === 'X' ? 'under review' : nr[1])} ↗</a>` : ''; };
-const rtNote = J => { const rt = xS(J.id).rt; if (!rt) return ''; const q = 'https://api.crossref.org/journals/' + encodeURIComponent(J.issn) + '/works?filter=update-type:retraction,from-pub-date:2015,until-pub-date:2025';
-  return `<p class="note"><b>${fmt(rt[0])}</b> retraction notice${rt[0] === 1 ? '' : 's'} published here, 2015–2025${rt[1] && rt[1] !== rt[0] ? `, covering ${fmt(rt[1])} paper${rt[1] === 1 ? '' : 's'}` : ''}, as recorded in Crossref with the Retraction Watch database. A notice can concern a paper from any year. <a href="${esc(q)}" target="_blank" rel="noopener">See the notices ↗</a></p>`; };
+const rtNote = J => { const rt = xS(J.id).rt; if (!rt) return ''; const q = 'https://api.openalex.org/works?filter=is_retracted:true,primary_location.source.id:' + J.id;
+  return `<p class="note"><b>${rt[0].toLocaleString('en')}</b> paper${rt[0] === 1 ? '' : 's'} in this journal ${rt[0] === 1 ? 'is' : 'are'} flagged as retracted in OpenAlex, which draws on the Retraction Watch database. <a href="${esc(q)}" target="_blank" rel="noopener">See them in OpenAlex ↗</a></p>`; };
 const moreLinks = name => { const q = encodeURIComponent(name);
   return `<a href="https://osf.io/preprints/socarxiv/discover?search=${q}" target="_blank" rel="noopener"><span>Preprints on SocArXiv<small>Search by this topic's name</small></span>${OUT}</a><a href="https://zenodo.org/search?q=${q}" target="_blank" rel="noopener"><span>Open research on Zenodo<small>Papers, data and reports, by name</small></span>${OUT}</a><a href="https://openlibrary.org/search?q=${q}" target="_blank" rel="noopener"><span>Books on Open Library<small>Search by this topic's name</small></span>${OUT}</a>`; };
 const OAG = 'https://explore.openaire.eu/search/';

@@ -3,12 +3,12 @@
   python3 pipeline/build_extras.py
 
 data/extras.json holds small, clearly labelled additions for journal and institution cards. It is NOT part of
-ScholarSky's CC0 data: the Norwegian Register part is CC BY 4.0 and must be credited; the Crossref/Retraction
-Watch and ROR parts are CC0. Every number ScholarSky ranks, counts or charts stays OpenAlex-only, and the API
+ScholarSky's CC0 data: the Norwegian Register part is CC BY 4.0 and must be credited; the retraction counts
+(OpenAlex) and ROR parts are CC0. Every number ScholarSky ranks, counts or charts stays OpenAlex-only, and the API
 and MCP server do not serve this file.
 
   S.<OpenAlex source id>.nr = [register journal id, level, level year]   Norwegian Register, matched by ISSN
-  S.<id>.rt = [retraction notices, distinct retracted DOIs]              Crossref, notices published 2015-2025
+  S.<id>.rt = [papers flagged as retracted]                             OpenAlex (from Retraction Watch), any year
   I.<OpenAlex institution id> = {ror, types, est, parent}                ROR, via the ROR id OpenAlex records
   S.<id>.oag / I.<id>.oag = OpenAIRE Graph id                         OpenAIRE (CC BY), matched by ISSN / ROR + name
 
@@ -65,33 +65,19 @@ def norway(deep, out):
 
 
 def retractions(deep, out):
-    n = got = 0
-    for issn in sorted({s['issn'] for s in deep['S'] if s.get('issn')}):
-        cursor, notices, dois, seen = '*', 0, set(), False
-        while True:
-            d = load('crossref', retraction_url(issn, cursor))
-            if d is None:
-                break
-            seen = True
-            m = d.get('message') or {}
-            items = m.get('items') or []
-            notices = m.get('total-results', notices)
-            for it in items:
-                for u in it.get('update-to') or []:
-                    if (u.get('type') or '').lower() in ('retraction', 'retracion') and u.get('DOI'):
-                        dois.add(u['DOI'].lower())
-            nxt = m.get('next-cursor')
-            if len(items) < 1000 or not nxt or nxt == cursor:
-                break
-            cursor = nxt
-        if seen:
-            got += 1
-        if notices:
-            for s in deep['S']:
-                if s.get('issn') == issn:
-                    out['S'].setdefault(s['id'], {})['rt'] = [notices, len(dois)]
-            n += 1
-    print(f'Crossref: {got} journals looked up; {n} with retraction notices published 2015-2025')
+    ids = [s['id'] for s in deep['S']]
+    got = n = 0
+    for k in range(0, len(ids), 50):
+        d = load('openalex', retraction_url(ids[k:k + 50]))
+        if d is None:
+            continue
+        got += len(ids[k:k + 50])
+        for g in d.get('group_by') or []:
+            oid = (g.get('key') or '').rsplit('/', 1)[-1]
+            if oid in ids[k:k + 50] and g.get('count'):
+                out['S'].setdefault(oid, {})['rt'] = [g['count']]
+                n += 1
+    print(f'Retractions: {got} journals looked up; {n} with papers flagged as retracted in OpenAlex')
     return got
 
 
@@ -243,9 +229,9 @@ def main():
         'nr': year and {'name': 'Norwegian Register for Scientific Journals, Series and Publishers (HK-dir)',
                         'licence': 'CC BY 4.0', 'level_year': year,
                         'url': 'https://kanalregister.hkdir.no/en/informasjonsartikler/download-current-list'},
-        'rt': rt and {'name': 'Crossref, including the Retraction Watch database (Center for Scientific Integrity)',
-                      'licence': 'CC0', 'window': 'retraction notices published 2015-2025',
-                      'url': 'https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/'},
+        'rt': rt and {'name': 'OpenAlex is_retracted flag, drawn from the Retraction Watch database',
+                      'licence': 'CC0', 'window': 'papers of any year',
+                      'url': 'https://retractionwatch.com/retraction-watch-database-user-guide/'},
         'ror': rr and {'name': 'Research Organization Registry (ROR)', 'licence': 'CC0', 'url': 'https://ror.org'},
         'oag': oa and {'name': 'OpenAIRE Graph', 'licence': 'CC BY 4.0', 'url': 'https://graph.openaire.eu'},
     }.items() if v}

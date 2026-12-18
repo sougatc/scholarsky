@@ -1,21 +1,23 @@
 """Optional, secondary sources for ScholarSky cards. OpenAlex stays the only source of ScholarSky's own numbers.
 
   python3 pipeline/pull_extras.py norway         # Norwegian Register journal list (one CSV, CC BY 4.0)
-  python3 pipeline/pull_extras.py retractions    # Crossref: retraction notices per journal ISSN, 2015-2025 (CC0)
+  python3 pipeline/pull_extras.py retractions    # OpenAlex: papers flagged as retracted, per journal (CC0)
   python3 pipeline/pull_extras.py ror            # OpenAlex institution -> ROR id, then ROR records (CC0)
   python3 pipeline/pull_extras.py opencitations  # OpenCitations: citations to each journal, for a private check (CC0)
+  python3 pipeline/pull_extras.py openaire       # OpenAIRE Graph ids for journals and institutions (CC BY 4.0)
   python3 pipeline/pull_extras.py all
 
 Reads data/deep.json (journals by ISSN, institutions by OpenAlex id). Every answer is cached in
 work/cache-extras/<source>/, so reruns cost nothing; CAP=n limits new requests per run and the run can be
-repeated until done. Requests identify ScholarSky with a contact address in the User-Agent (and Crossref's
+repeated until done. Requests identify ScholarSky with a contact address in the User-Agent (and OpenAlex's
 mailto), as each source's documentation asks. pipeline/build_extras.py packs the cache into data files.
 
 Sources and limits (read 18 Dec 2026):
 - Norwegian Register: https://kanalregister.hkdir.no/en/informasjonsartikler/download-current-list (public CSV)
-- Crossref REST API, polite pool, 3 list requests/s: https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/
+- OpenAlex API, polite pool with mailto: https://docs.openalex.org/how-to-use-the-api/rate-limits-and-authentication
 - ROR API v2, 2,000 requests per 5 minutes: https://ror.readme.io/docs/rest-api
 - OpenCitations Index v2, 180 requests/minute: https://opencitations.net/index/api/v2 (optional token in OPENCITATIONS_TOKEN)
+- OpenAIRE Graph API v3, 7,200 requests/hour with a registered service: https://graph.openaire.eu/docs/apis/terms
 """
 import os, sys, json, time, base64, hashlib, threading, urllib.request, urllib.error, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -132,29 +134,18 @@ def norway():
     print('Norwegian Register list:', len(body.splitlines()), 'lines cached', flush=True)
 
 
-def retraction_url(issn, cursor):
-    q = {'filter': 'update-type:retraction,from-pub-date:2015,until-pub-date:2025', 'rows': '1000',
-         'select': 'DOI,update-to', 'cursor': cursor, 'mailto': CONTACT}
-    return f'https://api.crossref.org/journals/{urllib.parse.quote(issn)}/works?' + urllib.parse.urlencode(q)
+def retraction_url(ids):
+    """Retracted papers per journal, as flagged in OpenAlex (its flag draws on the Retraction Watch database).
+    One request covers 50 journals. (Crossref's per-journal retraction query was tried first: 8,000 slow
+    requests that soon hit 429s.)"""
+    return ('https://api.openalex.org/works?filter=is_retracted:true,primary_location.source.id:' + '|'.join(ids)
+            + '&group_by=primary_location.source.id&per_page=200&mailto=' + CONTACT)
 
 
 def retractions():
-    issns = sorted({s['issn'] for s in deep()['S'] if s.get('issn')})
-    print(f'Crossref retraction notices: {len(issns)} journals', flush=True)
-
-    def one(issn):
-        cursor = '*'
-        while True:  # most journals have no notices, so this is one request each
-            d = fetch('crossref', retraction_url(issn, cursor), 0.5)
-            m = (d or {}).get('message') or {}
-            items = m.get('items') or []
-            nxt = m.get('next-cursor')
-            if len(items) < 1000 or not nxt or nxt == cursor:
-                break
-            cursor = nxt
-    # Crossref's polite pool allows up to 3 concurrent list requests, but answered 429 at 3; 2 threads is safe.
-    done = pool(issns, one, 2, 500)
-    print(f'Crossref: {done} of {len(issns)} journals done', flush=True)
+    ids = [s['id'] for s in deep()['S']]
+    run([('openalex', retraction_url(ids[k:k + 50]), 0.2, None) for k in range(0, len(ids), 50)],
+        'OpenAlex retracted papers per journal')
 
 
 def openalex_ror_url(ids):
