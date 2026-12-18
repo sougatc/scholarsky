@@ -2,6 +2,11 @@
 
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
+## 3.4 (unreleased)
+- **"Check in Scilit" links:** journal and scholar cards can link to the same record on [Scilit](https://www.scilit.com) (run by MDPI), a second, independent index, beside the OpenAlex links. Only Scilit page ids are stored, in an optional `data/scilit-links.json`; without that file nothing changes. No Scilit figures are shown, and map.json, deep.json, cuts.json, the API and the MCP server are unchanged.
+- **Scilit pipeline:** `pipeline/pull_scilit.py` looks up journals by ISSN and scholars by ORCID (about 18,800 lookups, cached in `work/cache-scilit`, `CAP` per run, stops cleanly at Scilit's daily limit and resumes; `DRY_RUN=1` counts without calling). `pipeline/build_scilit.py` writes the links file, keeping a link only when the identifier matches exactly and the name agrees, and a private cross-check (`work/scilit-crosscheck.csv`, not committed) that flags large gaps between OpenAlex and Scilit figures for the human check before a release. Needs a Scilit API token in `SCILIT_TOKEN`.
+- Offline test: `python3 scripts/test_scilit.py` (fake Scilit API, 15 checks). `scripts/port_to_site.py` copies the links file when it exists.
+
 ## 3.3.3 | 18-12-2026 | 02:15 IST
 - **MCP argument descriptions:** every tool argument now has a one-line description (19 of 19, up from 5), so assistants know what each one takes, such as `layer`, `kind`, `metric`, `order` and `limit`. No change to tools, answers or limits.
 - **MCP Registry listing:** `server.json` now carries the square Aperture icon (`https://curios-stuff.org/images/brand/icon-512.png`, 512x512) and version 3.3.3. Rerun the "Publish to MCP Registry" workflow after merging to update the listing.

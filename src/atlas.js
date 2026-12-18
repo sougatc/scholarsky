@@ -629,8 +629,13 @@ $('#info').addEventListener('click', e => {
 
 // ---------------- deep layers: journals, publishers, scholars, institutions
 let DEEP = null, deepP = null;
+// Optional "Check in Scilit" links (data/scilit-links.json, Scilit page ids only, built by pipeline/build_scilit.py).
+// No Scilit figures are shown: every number in ScholarSky stays OpenAlex. If the file is missing, no link appears.
+let SCILIT = null, scilitP = null;
+const loadScilit = () => scilitP || (scilitP = fetch(BASE + 'scilit-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { SCILIT = d || {}; }));
+const sciLink = (k, id) => { const n = SCILIT && SCILIT[k] && SCILIT[k][id]; return n ? `<a href="https://www.scilit.com/${k === 'S' ? 'sources' : 'scholars'}/${encodeURIComponent(n)}" target="_blank" rel="noopener"><span>Check in Scilit<small>A second, independent index, run by MDPI</small></span>${OUT}</a>` : ''; };
 function loadDeep() {
-  if (!deepP) deepP = fetch(BASE + 'deep.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { DEEP = d; indexDeep(); return d; }).catch(e => { deepP = null; throw e; });
+  if (!deepP) deepP = Promise.all([fetch(BASE + 'deep.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), loadScilit()]).then(([d]) => { DEEP = d; indexDeep(); return d; }).catch(e => { deepP = null; throw e; });
   return deepP;
 }
 function indexDeep() {
@@ -738,7 +743,7 @@ function entityHTML(k, x) {
       <div class="kpis"><div><b>${fmt(J.w || 0)}</b><span>Works, all years</span></div><div><b>${fmt(J.ci || 0)}</b><span>Citations</span></div><div><b>${qs.length}</b><span>Subjects ranked</span></div></div>
       ${qs.length ? `<div class="sec"><div class="mono"><span>Atlas quartile by subject (calculated)</span><span>rank</span></div>${qs.map(([s2, q]) => `<button class="er" data-go="s${s2}"><span class="rk"><span class="q q${q[0]}" style="margin:0">Q${q[0]}</span></span><span><b>${esc(D.subs[s2].n)}</b><small>${esc(D.fields[D.subs[s2].f].n)}</small></span><span class="v">${q[1]} / ${q[2]}</span></button>`).join('')}<p class="note"><b>Calculated by the atlas, not an official ranking.</b> The atlas quartile places the journal among the leading journals of each subject in this atlas, ranked by OpenAlex's 2-year citations per paper. Official quartiles come from Scimago (SJR) and Clarivate (JCR) and use different data and methods; use the link below to check the Scimago ranking.</p></div>` : ''}
       ${leadList('S', x)}
-      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=primary_location.source.id:' + J.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(J.id, 'Journal page in OpenAlex', 'Profile, works and topics')}<a href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(J.issn ? J.issn.replace('-', '') : J.n)}" target="_blank" rel="noopener"><span>Check the official ranking on Scimago<small>SJR quartile and rank, by ${J.issn ? 'ISSN ' + esc(J.issn) : 'title'}</small></span>${OUT}</a>${J.url ? `<a href="${esc(J.url)}" target="_blank" rel="noopener"><span>Journal website<small>${esc(J.url.replace(/^https?:\/\//, '').slice(0, 40))}</small></span>${OUT}</a>` : ''}</div>`;
+      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=primary_location.source.id:' + J.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(J.id, 'Journal page in OpenAlex', 'Profile, works and topics')}${sciLink('S', J.id)}<a href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(J.issn ? J.issn.replace('-', '') : J.n)}" target="_blank" rel="noopener"><span>Check the official ranking on Scimago<small>SJR quartile and rank, by ${J.issn ? 'ISSN ' + esc(J.issn) : 'title'}</small></span>${OUT}</a>${J.url ? `<a href="${esc(J.url)}" target="_blank" rel="noopener"><span>Journal website<small>${esc(J.url.replace(/^https?:\/\//, '').slice(0, 40))}</small></span>${OUT}</a>` : ''}</div>`;
   }
   if (k === 'A') {
     const A = DEEP.A[x], L = DEEP.inv.A.get(x) || [], tops = L.filter(e => e[0] === 't'), subs = L.filter(e => e[0] === 's');
@@ -753,7 +758,7 @@ function entityHTML(k, x) {
       ${leadList('A', x).replace(/Leading in these/g, 'Most active in these').replace(/rank · share/g, 'their papers')}
       <div class="claim"><b>Is this you?</b> This profile comes from OpenAlex, which matches papers to people automatically. You can claim and correct it on OpenAlex, and ScholarSky picks up the change at its next data update. To be left out of ScholarSky, write to <a href="mailto:help@curios-stuff.org">help@curios-stuff.org</a>.</div>
       <p class="note">Counts are papers ${yrs} with this person among the authors, as recorded by OpenAlex. They show where a scholar is active, not the quality or worth of their work.</p>
-      <div class="verify">${oaLink(A.id, 'Claim or correct this profile on OpenAlex', 'The author page, with works and affiliations')}${A.orcid ? `<a href="https://orcid.org/${esc(A.orcid)}" target="_blank" rel="noopener"><span>ORCID<small>${esc(A.orcid)}</small></span>${OUT}</a>` : ''}<a href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=authorships.author.id:' + A.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a></div>`;
+      <div class="verify">${oaLink(A.id, 'Claim or correct this profile on OpenAlex', 'The author page, with works and affiliations')}${A.orcid ? `<a href="https://orcid.org/${esc(A.orcid)}" target="_blank" rel="noopener"><span>ORCID<small>${esc(A.orcid)}</small></span>${OUT}</a>` : ''}<a href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=authorships.author.id:' + A.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${sciLink('A', A.id)}</div>`;
   }
   if (k === 'I') {
     const I = DEEP.I[x];

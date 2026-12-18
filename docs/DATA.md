@@ -40,6 +40,12 @@ ScholarSky shows a deliberate slice of [OpenAlex](https://openalex.org). This pa
 
 All three files are released under CC0, like the OpenAlex data they come from.
 
+## Other sources
+
+Every number in ScholarSky comes from OpenAlex. One other index is used only for links and checks:
+
+- **Scilit** ([scilit.com](https://www.scilit.com), run by the publisher MDPI). Journal and scholar cards can carry a "Check in Scilit" link, matched by ISSN or ORCID, so readers can compare with a second, independent index. Only Scilit page ids are stored, in `data/scilit-links.json`; no Scilit figures are shown, ranked or served by the API or MCP server. Before a data release, a private comparison of OpenAlex and Scilit figures helps catch mis-merged author profiles. A link is kept only when the identifier matches exactly and the name agrees. Pipeline: `pipeline/pull_scilit.py` and `pipeline/build_scilit.py` (needs a Scilit API token).
+
 ## Reporting a problem
 
 If a number looks wrong, use the "Check in OpenAlex" link next to it first: most differences come from OpenAlex updates after the retrieval date. For errors in a scholar profile, claim and correct it on OpenAlex. To be left out of ScholarSky, or to report anything else, write to help@curios-stuff.org.

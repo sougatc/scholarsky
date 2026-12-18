@@ -7,6 +7,8 @@ Copyright (c) 2026 Sougat Chakraborty (curios-stuff.org).
 
 - **OpenAlex** (https://openalex.org), run by the non-profit OurResearch. Data released under CC0 1.0. Topics were built by OpenAlex with CWTS, Leiden University; subjects, fields and domains follow Scopus's ASJC categories. ScholarSky is independent and is not affiliated with, sponsored by or endorsed by OpenAlex, OurResearch, CWTS, Leiden University, Elsevier (Scopus), Scimago or Clarivate.
 
+- **Scilit** (https://www.scilit.com), run by MDPI AG, Basel. Optional and secondary: ScholarSky stores only Scilit page ids (matched by ISSN and ORCID) to link journal and scholar cards to Scilit. No Scilit figures appear in ScholarSky, and `data/scilit-links.json` is not part of the CC0 data. ScholarSky is not affiliated with, sponsored by or endorsed by Scilit or MDPI.
+
 ## Third-party software and fonts
 
 - **three.js** 0.170, Copyright 2010-2024 three.js authors, MIT licence ([LICENSES/three.js-MIT.txt](LICENSES/three.js-MIT.txt)).
