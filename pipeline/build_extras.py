@@ -105,6 +105,8 @@ def ror(deep, out):
                 to_ror[r['id'].rsplit('/', 1)[-1]] = r['ror'].rsplit('/', 1)[-1]
     n = 0
     for oid, rid in to_ror.items():
+        if not os.path.exists(cached('ror', f'https://api.ror.org/v2/organizations/{rid}')):
+            continue
         d = load('ror', f'https://api.ror.org/v2/organizations/{rid}')
         if not d or d.get('status') not in (None, 'active'):
             e = {'ror': rid}
@@ -205,6 +207,27 @@ def crosscheck(deep, oa_counts=()):
     print(f'Cross-check: {len(rows)} rows (work/extras-crosscheck.csv, private)')
 
 
+def carry(out, have):
+    """Keep a source's entries from the committed data/extras.json when this machine has no cache for it,
+    so one source (say OpenAIRE) can be pulled again on its own without the others."""
+    if not os.path.exists('data/extras.json'):
+        return
+    prev = json.load(open('data/extras.json'))
+    for key, got in have.items():
+        if got or key not in (prev.get('sources') or {}):
+            continue
+        for kind in ('S', 'I'):
+            for oid, e in (prev.get(kind) or {}).items():
+                if key == 'ror' and kind == 'I':
+                    vals = {k: v for k, v in e.items() if k != 'oag'}
+                else:
+                    vals = {key: e[key]} if key in e else {}
+                if vals:
+                    out[kind].setdefault(oid, {}).update(vals)
+        out.setdefault('_kept', {})[key] = prev['sources'][key]
+        print(f'{key}: no cache here, kept the entries from the committed data/extras.json')
+
+
 def main():
     deep = json.load(open('data/deep.json'))
     out = {'S': {}, 'I': {}}
@@ -213,7 +236,9 @@ def main():
     rr, to_ror = ror(deep, out)
     oa, oa_counts = openaire(deep, out, to_ror)
     crosscheck(deep, oa_counts)
+    carry(out, {'nr': year, 'rt': rt, 'ror': rr, 'oag': oa})
     out['pulled'] = deep.get('pulled')
+    kept = out.pop('_kept', {})
     out['sources'] = {k: v for k, v in {
         'nr': year and {'name': 'Norwegian Register for Scientific Journals, Series and Publishers (HK-dir)',
                         'licence': 'CC BY 4.0', 'level_year': year,
@@ -224,6 +249,7 @@ def main():
         'ror': rr and {'name': 'Research Organization Registry (ROR)', 'licence': 'CC0', 'url': 'https://ror.org'},
         'oag': oa and {'name': 'OpenAIRE Graph', 'licence': 'CC BY 4.0', 'url': 'https://graph.openaire.eu'},
     }.items() if v}
+    out['sources'].update(kept)
     with open('data/extras.json', 'w') as fh:
         json.dump(out, fh, separators=(',', ':'), sort_keys=True, ensure_ascii=False)
     print(f'Wrote data/extras.json ({os.path.getsize("data/extras.json") // 1024} KB)')

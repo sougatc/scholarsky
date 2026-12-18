@@ -80,7 +80,8 @@ def fetch(source, url, gap, headers=None, raw=False):
             if e.code in (401, 403):
                 raise Stop(f'{source}: refused ({e.code}) on {url}')
             err = e
-            time.sleep(int(e.headers.get('Retry-After') or 0) or 3 * (attempt + 1))
+            back = 20 * (attempt + 1) if e.code == 429 else 3 * (attempt + 1)  # 429: slow right down
+            time.sleep(int(e.headers.get('Retry-After') or 0) or back)
         except Exception as e:
             err = e
             time.sleep(3 * (attempt + 1))
@@ -144,15 +145,15 @@ def retractions():
     def one(issn):
         cursor = '*'
         while True:  # most journals have no notices, so this is one request each
-            d = fetch('crossref', retraction_url(issn, cursor), 0.34)
+            d = fetch('crossref', retraction_url(issn, cursor), 0.5)
             m = (d or {}).get('message') or {}
             items = m.get('items') or []
             nxt = m.get('next-cursor')
             if len(items) < 1000 or not nxt or nxt == cursor:
                 break
             cursor = nxt
-    # Crossref's polite pool allows 3 concurrent list requests at 3 a second, so 3 threads with a 0.34 s gap.
-    done = pool(issns, one, 3, 500)
+    # Crossref's polite pool allows up to 3 concurrent list requests, but answered 429 at 3; 2 threads is safe.
+    done = pool(issns, one, 2, 500)
     print(f'Crossref: {done} of {len(issns)} journals done', flush=True)
 
 
@@ -247,6 +248,9 @@ def openaire():
         print('OpenAIRE: set OPENAIRE_CLIENT_ID and OPENAIRE_CLIENT_SECRET (or OPENAIRE_SAMPLE=N for a test)')
         return
     n = int(os.environ.get('OPENAIRE_SAMPLE') or 0) or None
+    ids = [i['id'] for i in deep()['I']]
+    run([('openalex', openalex_ror_url(ids[k:k + 50]), 0.2, None) for k in range(0, len(ids), 50)],
+        'OpenAlex institution ROR ids')
     rors = sorted(set(institution_rors().values()))[:n]
     run([('openaire', openaire_org_url(x), OA_GAP, h) for x in rors], 'OpenAIRE organizations by ROR', workers)
     issns = sorted({s['issn'] for s in deep()['S'] if s.get('issn')})[:n]
