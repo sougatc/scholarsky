@@ -117,7 +117,16 @@ def words(s):
     return {w for w in re.findall(r'[a-z0-9]+', s) if w not in STOP}
 
 
+def same_text(a, b):
+    """Exact match after case and spacing are ignored; words() drops non-Latin scripts, so this catches
+    identical Cyrillic, Chinese or Arabic titles."""
+    norm = lambda x: ' '.join(re.findall(r'\w+', (x or '').casefold()))
+    return bool(norm(a)) and norm(a) == norm(b)
+
+
 def name_agrees(a, names):
+    if any(same_text(a, b) for b in names):
+        return True
     wa = words(a)
     for b in names:
         wb = words(b)
@@ -128,6 +137,8 @@ def name_agrees(a, names):
 
 def name_score(a, names):
     """Best word-set Jaccard between a and any of names, after dropping generic words."""
+    if any(same_text(a, b) for b in names):
+        return 1.0
     wa, best = words(a), 0.0
     for b in names:
         wb = words(b)
