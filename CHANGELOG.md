@@ -2,7 +2,11 @@
 
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
-## 3.4 (unreleased)
+## 3.4.1 | 18-12-2026 | 18:45 IST
+- **"Verify in OpenAlex" opens a readable page:** the verify links on topic, subject, field, keyword, journal, scholar and institution cards, and the retraction note's link, now open OpenAlex's own search page (the list of papers with a chart by year) instead of raw API data, which readers took for a broken link. The funder search link still opens the API.
+- **Short links work in an open atlas:** `#s=t123` style links (topics, subjects, keywords) now open their card when the atlas is already open in the tab, not only on a fresh load.
+
+## 3.4 | 18-12-2026 | 18:25 IST
 - **"Check in Scilit" links:** journal and scholar cards can link to the same record on [Scilit](https://www.scilit.com) (run by MDPI), a second, independent index, beside the OpenAlex links. Only Scilit page ids are stored, in an optional `data/scilit-links.json`; without that file nothing changes. No Scilit figures are shown, and map.json, deep.json, cuts.json, the API and the MCP server are unchanged.
 - **Scilit pipeline:** `pipeline/pull_scilit.py` looks up journals by ISSN and scholars by ORCID (about 18,800 lookups, cached in `work/cache-scilit`, `CAP` per run, stops cleanly at Scilit's daily limit and resumes; `DRY_RUN=1` counts without calling). `pipeline/build_scilit.py` writes the links file, keeping a link only when the identifier matches exactly and the name agrees, and a private cross-check (`work/scilit-crosscheck.csv`, not committed) that flags large gaps between OpenAlex and Scilit figures for the human check before a release. Needs a Scilit API token in `SCILIT_TOKEN`.
 - **Open extras on cards:** journal cards gain a Norwegian Register level badge (CC BY 4.0), a note on papers flagged as retracted (OpenAlex, from the Retraction Watch database) and an OpenAIRE link; institution cards gain a ROR link (type, founding year, parent) and an OpenAIRE link; topic cards gain search links to SocArXiv, Zenodo and Open Library. All of it sits in an optional `data/extras.json` (not CC0, not served by the API or MCP server); without it the cards are unchanged.
