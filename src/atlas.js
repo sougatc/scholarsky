@@ -576,7 +576,7 @@ function details(nd, fromBack, quiet) {
       <div class="sec"><div class="mono">Most-used keywords</div><div class="tags">${t.kw.map(k => `<button data-kw="${k}">${esc(D.kws[k].n)}</button>`).join('') || '<span style="color:var(--dim)">None recorded</span>'}</div></div>
       ${t.tags.length ? `<div class="sec"><div class="mono">OpenAlex describes it with</div><div class="tags">${t.tags.map(x => { const o = tagLink(x); return o ? `<button data-tag="${esc(x)}" aria-label="${esc(x)}: ${o.kw != null ? 'open the keyword' : 'light up the ' + o.t.length + ' topics described this way'}">${esc(x)}${o.t ? ' · ' + o.t.length : ''}</button>` : `<span class="tg">${esc(x)}</span>`; }).join('')}</div></div>` : ''}
       <div class="sec"><div class="mono"><span>Most connected topics</span><span>papers ${yr}</span></div>${nbList(nd)}</div>
-      ${checkLink(nd, `<a href="https://openalex.org/${esc(t.id)}" target="_blank" rel="noopener"><span>Topic page in OpenAlex<small>Description, works and authors</small></span>${OUT}</a>${t.wiki ? `<a href="${esc(t.wiki)}" target="_blank" rel="noopener"><span>Wikipedia<small>Background reading</small></span>${OUT}</a>` : ''}`)}`;
+      ${checkLink(nd, `<a href="https://openalex.org/${esc(t.id)}" target="_blank" rel="noopener"><span>Topic page in OpenAlex<small>Description, works and authors</small></span>${OUT}</a>${t.wiki ? `<a href="${esc(t.wiki)}" target="_blank" rel="noopener"><span>Wikipedia<small>Background reading</small></span>${OUT}</a>` : ''}${moreLinks(t.n)}`)}`;
   } else if (nd.type === 'sub' || nd.type === 'anchor') {
     const s = D.subs[nd.i], f = D.fields[s.f], tops = D.topics.filter(t => t.s === nd.i).sort((a, b) => b.y[yi()] - a.y[yi()]);
     const inS = SSHset.has(s.f);
@@ -633,9 +633,23 @@ let DEEP = null, deepP = null;
 // No Scilit figures are shown: every number in ScholarSky stays OpenAlex. If the file is missing, no link appears.
 let SCILIT = null, scilitP = null;
 const loadScilit = () => scilitP || (scilitP = fetch(BASE + 'scilit-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { SCILIT = d || {}; }));
+// Optional extras (data/extras.json, built by pipeline/build_extras.py): Norwegian Register level (CC BY 4.0),
+// Crossref/Retraction Watch notices and ROR (CC0). Labelled where shown; never ranked, counted or charted.
+let EXTRAS = null, extrasP = null;
+const loadExtras = () => extrasP || (extrasP = fetch(BASE + 'extras.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { EXTRAS = d || {}; }));
+const xS = id => (EXTRAS && EXTRAS.S && EXTRAS.S[id]) || {}, xI = id => (EXTRAS && EXTRAS.I && EXTRAS.I[id]) || null;
+const NRURL = 'https://kanalregister.hkdir.no/en/tidsskrift?id=';
+const nrBadge = id => { const nr = xS(id).nr; return nr ? `<a class="xb" href="${NRURL}${encodeURIComponent(nr[0])}" target="_blank" rel="noopener" title="Norwegian Register for Scientific Journals, Series and Publishers (HK-dir), level for ${nr[2]}. CC BY 4.0">Norwegian level ${esc(nr[1] === 'X' ? 'under review' : nr[1])} ↗</a>` : ''; };
+const rtNote = J => { const rt = xS(J.id).rt; if (!rt) return ''; const q = 'https://api.crossref.org/journals/' + encodeURIComponent(J.issn) + '/works?filter=update-type:retraction,from-pub-date:2015,until-pub-date:2025';
+  return `<p class="note"><b>${fmt(rt[0])}</b> retraction notice${rt[0] === 1 ? '' : 's'} published here, 2015–2025${rt[1] && rt[1] !== rt[0] ? `, covering ${fmt(rt[1])} paper${rt[1] === 1 ? '' : 's'}` : ''}, as recorded in Crossref with the Retraction Watch database. A notice can concern a paper from any year. <a href="${esc(q)}" target="_blank" rel="noopener">See the notices ↗</a></p>`; };
+const moreLinks = name => { const q = encodeURIComponent(name);
+  return `<a href="https://osf.io/preprints/socarxiv/discover?search=${q}" target="_blank" rel="noopener"><span>Preprints on SocArXiv<small>Search by this topic's name</small></span>${OUT}</a><a href="https://zenodo.org/search?q=${q}" target="_blank" rel="noopener"><span>Open research on Zenodo<small>Papers, data and reports, by name</small></span>${OUT}</a><a href="https://openlibrary.org/search?q=${q}" target="_blank" rel="noopener"><span>Books on Open Library<small>Search by this topic's name</small></span>${OUT}</a>`; };
+const OAG = 'https://explore.openaire.eu/search/';
+const oagLink = (k, id) => { const g = (k === 'S' ? xS(id) : xI(id) || {}).oag; if (!g) return ''; const u = OAG + (k === 'S' ? 'dataprovider?datasourceId=' : 'organization?organizationId=') + encodeURIComponent(g); return `<a href="${u}" target="_blank" rel="noopener"><span>See it in OpenAIRE<small>The European open science graph · CC BY</small></span>${OUT}</a>`; };
+const rorLink = id => { const r = xI(id); if (!r) return ''; return `<a href="https://ror.org/${encodeURIComponent(r.ror)}" target="_blank" rel="noopener"><span>ROR: ror.org/${esc(r.ror)}<small>Research Organization Registry record${r.parent ? ' · part of ' + esc(r.parent) : ''}${r.est ? ' · founded ' + esc(r.est) : ''}</small></span>${OUT}</a>`; };
 const sciLink = (k, id) => { const n = SCILIT && SCILIT[k] && SCILIT[k][id]; return n ? `<a href="https://www.scilit.com/${k === 'S' ? 'sources' : 'scholars'}/${encodeURIComponent(n)}" target="_blank" rel="noopener"><span>Check in Scilit<small>A second, independent index, run by MDPI</small></span>${OUT}</a>` : ''; };
 function loadDeep() {
-  if (!deepP) deepP = Promise.all([fetch(BASE + 'deep.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), loadScilit()]).then(([d]) => { DEEP = d; indexDeep(); return d; }).catch(e => { deepP = null; throw e; });
+  if (!deepP) deepP = Promise.all([fetch(BASE + 'deep.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), loadScilit(), loadExtras()]).then(([d]) => { DEEP = d; indexDeep(); return d; }).catch(e => { deepP = null; throw e; });
   return deepP;
 }
 function indexDeep() {
@@ -738,12 +752,13 @@ function entityHTML(k, x) {
   if (k === 'S') {
     const J = DEEP.S[x], qs = Object.entries(J.q || {}).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1]);
     return `<div class="dk mono"><i style="background:var(--ink)"></i>Journal${J.pub ? ' · ' + esc(J.pub) : ''}</div><h2>${esc(J.n)}</h2>
-      <div class="bdgs">${J.oa ? '<span class="on">Open access</span>' : '<span>Subscription or hybrid</span>'}${J.doaj ? '<span class="on">In DOAJ</span>' : ''}${J.apc != null ? `<span>APC $${J.apc.toLocaleString('en')}</span>` : ''}${J.issn ? `<span>ISSN ${esc(J.issn)}</span>` : ''}${J.cc ? `<span>${esc(J.cc)}</span>` : ''}</div>
+      <div class="bdgs">${J.oa ? '<span class="on">Open access</span>' : '<span>Subscription or hybrid</span>'}${J.doaj ? '<span class="on">In DOAJ</span>' : ''}${J.apc != null ? `<span>APC $${J.apc.toLocaleString('en')}</span>` : ''}${J.issn ? `<span>ISSN ${esc(J.issn)}</span>` : ''}${nrBadge(J.id)}${J.cc ? `<span>${esc(J.cc)}</span>` : ''}</div>
       <div class="metrics">${metricArr('h-index', J.h ?? '–', J.h, DEEP.popS.h, 'journals in ScholarSky')}${metricArr('2-year citations per paper', J.c2, J.c2, DEEP.popS.c2, 'journals in ScholarSky')}</div>
       <div class="kpis"><div><b>${fmt(J.w || 0)}</b><span>Works, all years</span></div><div><b>${fmt(J.ci || 0)}</b><span>Citations</span></div><div><b>${qs.length}</b><span>Subjects ranked</span></div></div>
+      ${rtNote(J)}
       ${qs.length ? `<div class="sec"><div class="mono"><span>Atlas quartile by subject (calculated)</span><span>rank</span></div>${qs.map(([s2, q]) => `<button class="er" data-go="s${s2}"><span class="rk"><span class="q q${q[0]}" style="margin:0">Q${q[0]}</span></span><span><b>${esc(D.subs[s2].n)}</b><small>${esc(D.fields[D.subs[s2].f].n)}</small></span><span class="v">${q[1]} / ${q[2]}</span></button>`).join('')}<p class="note"><b>Calculated by the atlas, not an official ranking.</b> The atlas quartile places the journal among the leading journals of each subject in this atlas, ranked by OpenAlex's 2-year citations per paper. Official quartiles come from Scimago (SJR) and Clarivate (JCR) and use different data and methods; use the link below to check the Scimago ranking.</p></div>` : ''}
       ${leadList('S', x)}
-      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=primary_location.source.id:' + J.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(J.id, 'Journal page in OpenAlex', 'Profile, works and topics')}${sciLink('S', J.id)}<a href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(J.issn ? J.issn.replace('-', '') : J.n)}" target="_blank" rel="noopener"><span>Check the official ranking on Scimago<small>SJR quartile and rank, by ${J.issn ? 'ISSN ' + esc(J.issn) : 'title'}</small></span>${OUT}</a>${J.url ? `<a href="${esc(J.url)}" target="_blank" rel="noopener"><span>Journal website<small>${esc(J.url.replace(/^https?:\/\//, '').slice(0, 40))}</small></span>${OUT}</a>` : ''}</div>`;
+      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=primary_location.source.id:' + J.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(J.id, 'Journal page in OpenAlex', 'Profile, works and topics')}${sciLink('S', J.id)}${oagLink('S', J.id)}<a href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(J.issn ? J.issn.replace('-', '') : J.n)}" target="_blank" rel="noopener"><span>Check the official ranking on Scimago<small>SJR quartile and rank, by ${J.issn ? 'ISSN ' + esc(J.issn) : 'title'}</small></span>${OUT}</a>${J.url ? `<a href="${esc(J.url)}" target="_blank" rel="noopener"><span>Journal website<small>${esc(J.url.replace(/^https?:\/\//, '').slice(0, 40))}</small></span>${OUT}</a>` : ''}</div>`;
   }
   if (k === 'A') {
     const A = DEEP.A[x], L = DEEP.inv.A.get(x) || [], tops = L.filter(e => e[0] === 't'), subs = L.filter(e => e[0] === 's');
@@ -765,7 +780,7 @@ function entityHTML(k, x) {
     return `<div class="dk mono"><i style="background:var(--ink)"></i>Institution${I.cc ? ' · ' + esc(I.cc) : ''}${I.ty ? ' · ' + esc(I.ty) : ''}</div><h2>${esc(I.n)}</h2>
       <div class="kpis"><div><b>${fmt(I.w || 0)}</b><span>Works, all fields</span></div><div><b>${fmt(I.ci || 0)}</b><span>Citations</span></div><div><b>${I.h ?? '–'}</b><span>h-index</span></div></div>
       ${leadList('I', x)}
-      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=authorships.institutions.id:' + I.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(I.id, 'Institution page in OpenAlex', 'Output, people and topics')}</div>`;
+      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=authorships.institutions.id:' + I.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(I.id, 'Institution page in OpenAlex', 'Output, people and topics')}${rorLink(I.id)}${oagLink('I', I.id)}</div>`;
   }
   if (k === 'P') {
     const Pb = DEEP.P[x], js = DEEP.S.map((J, j) => [J, j]).filter(([J]) => J.pub === Pb.n).sort((a, b) => (b[0].h || 0) - (a[0].h || 0)).slice(0, 12);

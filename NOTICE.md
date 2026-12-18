@@ -9,6 +9,14 @@ Copyright (c) 2026 Sougat Chakraborty (curios-stuff.org).
 
 - **Scilit** (https://www.scilit.com), run by MDPI AG, Basel. Optional and secondary: ScholarSky stores only Scilit page ids (matched by ISSN and ORCID) to link journal and scholar cards to Scilit. No Scilit figures appear in ScholarSky, and `data/scilit-links.json` is not part of the CC0 data. ScholarSky is not affiliated with, sponsored by or endorsed by Scilit or MDPI.
 
+- **Norwegian Register for Scientific Journals, Series and Publishers**, run by the Norwegian Directorate for Higher Education and Skills (HK-dir). Journal levels used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); ScholarSky shows the level and links to the register's entry.
+- **Crossref** (https://www.crossref.org) metadata, including the **Retraction Watch database** from the Center for Scientific Integrity, released under CC0.
+- **Research Organization Registry** (https://ror.org), released under CC0.
+- **OpenAIRE Graph** (https://graph.openaire.eu), records used under CC BY 4.0; ScholarSky stores only OpenAIRE ids for links.
+- **OpenCitations** (https://opencitations.net), released under CC0; used only in a private cross-check.
+
+These sources are optional and secondary, live in `data/extras.json` (not part of the CC0 data), and do not endorse ScholarSky.
+
 ## Third-party software and fonts
 
 - **three.js** 0.170, Copyright 2010-2024 three.js authors, MIT licence ([LICENSES/three.js-MIT.txt](LICENSES/three.js-MIT.txt)).
