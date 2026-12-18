@@ -18,7 +18,7 @@ OpenAlex works against the research products OpenAIRE says each journal hosts.
 import os, sys, csv, json, io, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pull_extras import (cached, NORWAY_CSV, retraction_url, openalex_ror_url, OA_API,  # noqa: E402
-                         openaire_journal_ids, openaire_org_url, openaire_count_url)
+                         openaire_journal_ids, openaire_org_url, openaire_count_url, RW_CSV)
 
 
 def load(source, url):
@@ -164,6 +164,35 @@ def openaire(deep, out, to_ror):
     return (ni or nj) and True, counts
 
 
+def rw_rows(deep):
+    """Retraction Watch (full CSV) against OpenAlex's retraction flag, per journal. The CSV has no ISSN, so
+    journals match by normalised title, and only titles that are unique among ScholarSky journals count."""
+    if not os.path.exists(RW_CSV):
+        return []
+    norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', (t or '').lower().replace('&', ' and ')).strip()
+    seen = {}
+    for s in deep['S']:
+        seen.setdefault(norm(s['n']), []).append(s)
+    count = {}
+    with open(RW_CSV, encoding='utf-8', errors='replace', newline='') as fh:
+        for r in csv.DictReader(fh):
+            if r.get('RetractionNature') == 'Retraction':
+                k = norm(r.get('Journal'))
+                count[k] = count.get(k, 0) + 1
+    prev = json.load(open('data/extras.json')) if os.path.exists('data/extras.json') else {'S': {}}
+    rows = []
+    for k, n in count.items():
+        if len(seen.get(k, [])) != 1:
+            continue
+        s = seen[k][0]
+        oa = ((prev.get('S') or {}).get(s['id'], {}).get('rt') or [0])[0]
+        r = round(n / oa, 2) if oa else ''
+        rows.append([s['id'], s['n'], s.get('issn') or '', 'retraction_watch_vs_openalex_retracted', oa, n, r,
+                     'check' if r == '' or r > 2 or r < 0.5 else ''])
+    print(f'Retraction Watch: {len(count)} journal titles, {len(rows)} matched to ScholarSky journals')
+    return rows
+
+
 def crosscheck(deep, oa_counts=()):
     rows = []
     for s in deep['S']:
@@ -179,6 +208,7 @@ def crosscheck(deep, oa_counts=()):
         ci = s.get('ci') or 0
         r = round(oc / ci, 2) if ci and oc else ''
         rows.append([s['id'], s['n'], s['issn'], 'opencitations_vs_openalex_citations', ci, oc, r, 'check' if r != '' and (r > 2 or r < 0.25) else ''])
+    rows += rw_rows(deep)
     for s, n in oa_counts:
         w = s.get('w') or 0
         r = round(n / w, 2) if w and n else ''

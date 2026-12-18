@@ -4,6 +4,7 @@
   python3 pipeline/pull_extras.py retractions    # OpenAlex: papers flagged as retracted, per journal (CC0)
   python3 pipeline/pull_extras.py ror            # OpenAlex institution -> ROR id, then ROR records (CC0)
   python3 pipeline/pull_extras.py opencitations  # OpenCitations: citations to each journal, for a private check (CC0)
+  python3 pipeline/pull_extras.py rwbulk         # Retraction Watch database, full CSV from Crossref's GitLab (CC0), private check
   python3 pipeline/pull_extras.py openaire       # OpenAIRE Graph ids for journals and institutions (CC BY 4.0)
   python3 pipeline/pull_extras.py all
 
@@ -255,7 +256,23 @@ def openaire():
     pool(issns, journal, workers, 500)
 
 
-STEPS = {'norway': norway, 'retractions': retractions, 'ror': ror, 'opencitations': opencitations, 'openaire': openaire}
+RW_DIR = 'work/retraction-watch-data'
+RW_CSV = os.path.join(RW_DIR, 'retraction_watch.csv')
+
+
+def rwbulk():
+    """The whole Retraction Watch database as one CSV, updated every working day:
+    https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/ . One download instead of
+    thousands of API requests. Used only for the private cross-check against OpenAlex's retraction flag."""
+    import subprocess
+    if os.path.isdir(os.path.join(RW_DIR, '.git')):
+        subprocess.run(['git', '-C', RW_DIR, 'pull', '-q', '--depth', '1'], check=True)
+    else:
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://gitlab.com/crossref/retraction-watch-data', RW_DIR], check=True)
+    print('Retraction Watch CSV:', os.path.getsize(RW_CSV) // 1_000_000, 'MB', flush=True)
+
+
+STEPS = {'norway': norway, 'retractions': retractions, 'ror': ror, 'opencitations': opencitations, 'rwbulk': rwbulk, 'openaire': openaire}
 
 if __name__ == '__main__':
     which = sys.argv[1:] or ['all']
