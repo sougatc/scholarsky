@@ -40,6 +40,20 @@ ScholarSky shows a deliberate slice of [OpenAlex](https://openalex.org). This pa
 
 All three files are released under CC0, like the OpenAlex data they come from.
 
+## Other sources
+
+Every number ScholarSky ranks, counts or charts comes from OpenAlex. A few other open sources add links, labelled notes and private checks, never rankings:
+
+- **Scilit** ([scilit.com](https://www.scilit.com), run by the publisher MDPI). Journal and scholar cards can carry a "Check in Scilit" link, matched by ISSN or ORCID, so readers can compare with a second, independent index. Only Scilit page ids are stored, in `data/scilit-links.json`; no Scilit figures are shown, ranked or served by the API or MCP server. Before a data release, a private comparison of OpenAlex and Scilit figures helps catch mis-merged author profiles. A link is kept only when the identifier matches exactly and the name agrees. Pipeline: `pipeline/pull_scilit.py` and `pipeline/build_scilit.py` (needs a Scilit API token).
+- **Norwegian Register for Scientific Journals, Series and Publishers** ([HK-dir](https://kanalregister.hkdir.no), CC BY 4.0). Journal cards show the register's level (0, 1, 2, or "under review") as a badge linking to the register's entry, matched by ISSN against both print and online ISSNs. The level is a Norwegian funding classification, shown as context, not as a ScholarSky score.
+- **Retractions** (OpenAlex, CC0). Journal cards note how many of the journal's papers OpenAlex flags as retracted (its flag draws on the Retraction Watch database), with a link to the live OpenAlex query. Only journals with at least one such paper show the note.
+- **Research Organization Registry** ([ROR](https://ror.org), CC0). Institution cards link to the ROR record (via the ROR id OpenAlex records), with its type, founding year and parent organisation.
+- **OpenAIRE Graph** ([graph.openaire.eu](https://graph.openaire.eu), CC BY 4.0). Journal and institution cards link to the matching OpenAIRE record. Journals match by ISSN; institutions by ROR, kept only when the record lists that exact ROR and its name agrees, because a ROR search also returns loosely related records. Needs `OPENAIRE_CLIENT_ID` and `OPENAIRE_CLIENT_SECRET` for a registered OpenAIRE service.
+- **OpenCitations** (CC0), OpenAIRE output counts and the full **Retraction Watch** CSV (CC0, from Crossref's GitLab, matched by journal title) are used only in a private cross-check (`work/extras-crosscheck.csv`, not committed) that flags journals where the counts differ widely from OpenAlex, for the human check before a release.
+- **Topic cards** also link to searches on SocArXiv, Zenodo and Open Library. These are plain search links; nothing is fetched from those sites.
+
+These additions live in `data/extras.json`, built by `pipeline/pull_extras.py` and `pipeline/build_extras.py`. That file is not part of the CC0 release (its Norwegian Register and OpenAIRE parts are CC BY 4.0), and the API and MCP server do not serve it. Without it, the cards simply show no extras.
+
 ## Reporting a problem
 
 If a number looks wrong, use the "Check in OpenAlex" link next to it first: most differences come from OpenAlex updates after the retrieval date. For errors in a scholar profile, claim and correct it on OpenAlex. To be left out of ScholarSky, or to report anything else, write to help@curios-stuff.org.

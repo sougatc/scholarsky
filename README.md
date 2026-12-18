@@ -217,6 +217,8 @@ scholarsky/
 │   ├── pull2.py / build2.py      Journals, publishers, scholars, institutions → data/deep.json
 │   ├── pull3.py / build3.py      Lenses, research profiles, funders → data/cuts.json
 │   ├── pull4.py                  Corrections: bulk years, citations, keywords, refilled lists
+│   ├── pull_scilit.py / build_scilit.py  Optional: Scilit page ids for card links + private cross-check
+│   ├── pull_extras.py / build_extras.py  Optional: Norwegian levels, retractions, ROR, OpenAIRE links + checks
 │   └── build_search.py           Search index → data/search-*.json
 ├── data/                 Published data files (CC0, from OpenAlex)
 ├── api/build_api.py      Splits data/ into small API files (api/dist/v1/)
@@ -260,6 +262,8 @@ python3 pipeline/pull3.py  && python3 pipeline/build3.py   # lenses and funders
 python3 pipeline/pull4.py  && python3 pipeline/build.py && python3 pipeline/build2.py   # corrections
 python3 pipeline/build_search.py                            # search index
 ```
+
+Optional, secondary: `SCILIT_TOKEN=... python3 pipeline/pull_scilit.py && python3 pipeline/build_scilit.py` adds "Check in Scilit" links to journal and scholar cards (ids only; no Scilit figures). `python3 pipeline/pull_extras.py all && python3 pipeline/build_extras.py` adds the other open extras (the OpenAIRE step needs `OPENAIRE_CLIENT_ID` and `OPENAIRE_CLIENT_SECRET`). See [docs/DATA.md](docs/DATA.md#other-sources).
 
 - Delete `work/cache*` first to force fresh responses. `CAP=<n>` limits new requests per run, so a refresh can be spread across days.
 - Each build prints its coverage and checks. Expect `cover 1.0` for the deep layers and lenses.

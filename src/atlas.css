@@ -236,6 +236,8 @@ a{color:inherit}
 .q.q2{border-color:color-mix(in oklab,var(--ink) 55%,transparent);color:var(--ink)}
 .bdgs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .bdgs span{font:500 13px var(--mono);letter-spacing:.04em;border:1px solid var(--hair);border-radius:6px;padding:4px 7px;color:var(--dim)}
+.bdgs a.xb{font:500 13px var(--mono);letter-spacing:.04em;border:1px solid var(--hair);border-radius:6px;padding:4px 7px;color:var(--dim);text-decoration:none}
+.bdgs a.xb:hover,.bdgs a.xb:focus-visible{color:var(--ink);border-color:color-mix(in oklab,var(--ink) 40%,transparent)}
 .bdgs span.on{color:var(--ink);border-color:color-mix(in oklab,var(--ink) 40%,transparent)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 4px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .kpis div{padding:12px 0 12px 12px;border-left:1px solid var(--hair)}
