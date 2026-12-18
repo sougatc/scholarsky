@@ -495,7 +495,8 @@ function select(key, flyIn) {
   if (flyIn) flyTo(nd.p, nd.type === 'domain' ? 1300 : nd.type === 'field' ? 800 : nd.type === 'sub' || nd.type === 'anchor' ? 560 : 440);
   details(nd);
 }
-const CHECK = 'https://api.openalex.org/works?group_by=publication_year&filter=';
+// Readable OpenAlex search pages, not raw API data: readers took the raw JSON for a broken link.
+const CHECK = 'https://openalex.org/works?filter=';
 function checkUrl(nd) {
   if (nd.type === 'topic') return CHECK + 'primary_topic.id:' + D.topics[nd.i].id;
   if (nd.type === 'sub' || nd.type === 'anchor') return CHECK + 'primary_topic.subfield.id:' + D.subs[nd.i].id;
@@ -505,7 +506,7 @@ function checkUrl(nd) {
   return 'https://openalex.org';
 }
 const OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-const checkLink = (nd, extra = '') => `<div class="verify"><a class="pri" href="${esc(checkUrl(nd))}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${extra}</div>`;
+const checkLink = (nd, extra = '') => `<div class="verify"><a class="pri" href="${esc(checkUrl(nd))}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Every paper and a chart by year, on OpenAlex</small></span>${OUT}</a>${extra}</div>`;
 // rank of a value among a population, 0..1
 function rankOf(arr, v) { if (v == null || !arr.length) return null; let lo = 0; for (const x of arr) if (x < v) lo++; return lo / arr.length; }
 const popCache = {};
@@ -640,7 +641,7 @@ const loadExtras = () => extrasP || (extrasP = fetch(BASE + 'extras.json').then(
 const xS = id => (EXTRAS && EXTRAS.S && EXTRAS.S[id]) || {}, xI = id => (EXTRAS && EXTRAS.I && EXTRAS.I[id]) || null;
 const NRURL = 'https://kanalregister.hkdir.no/en/tidsskrift?id=';
 const nrBadge = id => { const nr = xS(id).nr; return nr ? `<a class="xb" href="${NRURL}${encodeURIComponent(nr[0])}" target="_blank" rel="noopener" title="Norwegian Register for Scientific Journals, Series and Publishers (HK-dir), level for ${nr[2]}. CC BY 4.0">Norwegian level ${esc(nr[1] === 'X' ? 'under review' : nr[1])} ↗</a>` : ''; };
-const rtNote = J => { const rt = xS(J.id).rt; if (!rt) return ''; const q = 'https://api.openalex.org/works?filter=is_retracted:true,primary_location.source.id:' + J.id;
+const rtNote = J => { const rt = xS(J.id).rt; if (!rt) return ''; const q = 'https://openalex.org/works?filter=primary_location.source.id:' + J.id + ',is_retracted:true';
   return `<p class="note"><b>${rt[0].toLocaleString('en')}</b> paper${rt[0] === 1 ? '' : 's'} in this journal ${rt[0] === 1 ? 'is' : 'are'} flagged as retracted in OpenAlex, which draws on the Retraction Watch database. <a href="${esc(q)}" target="_blank" rel="noopener">See them in OpenAlex ↗</a></p>`; };
 const moreLinks = name => { const q = encodeURIComponent(name);
   return `<a href="https://osf.io/preprints/socarxiv/discover?search=${q}" target="_blank" rel="noopener"><span>Preprints on SocArXiv<small>Search by this topic's name</small></span>${OUT}</a><a href="https://zenodo.org/search?q=${q}" target="_blank" rel="noopener"><span>Open research on Zenodo<small>Papers, data and reports, by name</small></span>${OUT}</a><a href="https://openlibrary.org/search?q=${q}" target="_blank" rel="noopener"><span>Books on Open Library<small>Search by this topic's name</small></span>${OUT}</a>`; };
@@ -758,7 +759,7 @@ function entityHTML(k, x) {
       ${rtNote(J)}
       ${qs.length ? `<div class="sec"><div class="mono"><span>Atlas quartile by subject (calculated)</span><span>rank</span></div>${qs.map(([s2, q]) => `<button class="er" data-go="s${s2}"><span class="rk"><span class="q q${q[0]}" style="margin:0">Q${q[0]}</span></span><span><b>${esc(D.subs[s2].n)}</b><small>${esc(D.fields[D.subs[s2].f].n)}</small></span><span class="v">${q[1]} / ${q[2]}</span></button>`).join('')}<p class="note"><b>Calculated by the atlas, not an official ranking.</b> The atlas quartile places the journal among the leading journals of each subject in this atlas, ranked by OpenAlex's 2-year citations per paper. Official quartiles come from Scimago (SJR) and Clarivate (JCR) and use different data and methods; use the link below to check the Scimago ranking.</p></div>` : ''}
       ${leadList('S', x)}
-      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=primary_location.source.id:' + J.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(J.id, 'Journal page in OpenAlex', 'Profile, works and topics')}${sciLink('S', J.id)}${oagLink('S', J.id)}<a href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(J.issn ? J.issn.replace('-', '') : J.n)}" target="_blank" rel="noopener"><span>Check the official ranking on Scimago<small>SJR quartile and rank, by ${J.issn ? 'ISSN ' + esc(J.issn) : 'title'}</small></span>${OUT}</a>${J.url ? `<a href="${esc(J.url)}" target="_blank" rel="noopener"><span>Journal website<small>${esc(J.url.replace(/^https?:\/\//, '').slice(0, 40))}</small></span>${OUT}</a>` : ''}</div>`;
+      <div class="verify"><a class="pri" href="${esc('https://openalex.org/works?filter=primary_location.source.id:' + J.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Every paper and a chart by year, on OpenAlex</small></span>${OUT}</a>${oaLink(J.id, 'Journal page in OpenAlex', 'Profile, works and topics')}${sciLink('S', J.id)}${oagLink('S', J.id)}<a href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(J.issn ? J.issn.replace('-', '') : J.n)}" target="_blank" rel="noopener"><span>Check the official ranking on Scimago<small>SJR quartile and rank, by ${J.issn ? 'ISSN ' + esc(J.issn) : 'title'}</small></span>${OUT}</a>${J.url ? `<a href="${esc(J.url)}" target="_blank" rel="noopener"><span>Journal website<small>${esc(J.url.replace(/^https?:\/\//, '').slice(0, 40))}</small></span>${OUT}</a>` : ''}</div>`;
   }
   if (k === 'A') {
     const A = DEEP.A[x], L = DEEP.inv.A.get(x) || [], tops = L.filter(e => e[0] === 't'), subs = L.filter(e => e[0] === 's');
@@ -773,14 +774,14 @@ function entityHTML(k, x) {
       ${leadList('A', x).replace(/Leading in these/g, 'Most active in these').replace(/rank · share/g, 'their papers')}
       <div class="claim"><b>Is this you?</b> This profile comes from OpenAlex, which matches papers to people automatically. You can claim and correct it on OpenAlex, and ScholarSky picks up the change at its next data update. To be left out of ScholarSky, write to <a href="mailto:help@curios-stuff.org">help@curios-stuff.org</a>.</div>
       <p class="note">Counts are papers ${yrs} with this person among the authors, as recorded by OpenAlex. They show where a scholar is active, not the quality or worth of their work.</p>
-      <div class="verify">${oaLink(A.id, 'Claim or correct this profile on OpenAlex', 'The author page, with works and affiliations')}${A.orcid ? `<a href="https://orcid.org/${esc(A.orcid)}" target="_blank" rel="noopener"><span>ORCID<small>${esc(A.orcid)}</small></span>${OUT}</a>` : ''}<a href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=authorships.author.id:' + A.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${sciLink('A', A.id)}</div>`;
+      <div class="verify">${oaLink(A.id, 'Claim or correct this profile on OpenAlex', 'The author page, with works and affiliations')}${A.orcid ? `<a href="https://orcid.org/${esc(A.orcid)}" target="_blank" rel="noopener"><span>ORCID<small>${esc(A.orcid)}</small></span>${OUT}</a>` : ''}<a href="${esc('https://openalex.org/works?filter=authorships.author.id:' + A.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Every paper and a chart by year, on OpenAlex</small></span>${OUT}</a>${sciLink('A', A.id)}</div>`;
   }
   if (k === 'I') {
     const I = DEEP.I[x];
     return `<div class="dk mono"><i style="background:var(--ink)"></i>Institution${I.cc ? ' · ' + esc(I.cc) : ''}${I.ty ? ' · ' + esc(I.ty) : ''}</div><h2>${esc(I.n)}</h2>
       <div class="kpis"><div><b>${fmt(I.w || 0)}</b><span>Works, all fields</span></div><div><b>${fmt(I.ci || 0)}</b><span>Citations</span></div><div><b>${I.h ?? '–'}</b><span>h-index</span></div></div>
       ${leadList('I', x)}
-      <div class="verify"><a class="pri" href="${esc('https://api.openalex.org/works?group_by=publication_year&filter=authorships.institutions.id:' + I.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Papers per year, live query</small></span>${OUT}</a>${oaLink(I.id, 'Institution page in OpenAlex', 'Output, people and topics')}${rorLink(I.id)}${oagLink('I', I.id)}</div>`;
+      <div class="verify"><a class="pri" href="${esc('https://openalex.org/works?filter=authorships.institutions.id:' + I.id)}" target="_blank" rel="noopener"><span>Verify in OpenAlex<small>Every paper and a chart by year, on OpenAlex</small></span>${OUT}</a>${oaLink(I.id, 'Institution page in OpenAlex', 'Output, people and topics')}${rorLink(I.id)}${oagLink('I', I.id)}</div>`;
   }
   if (k === 'P') {
     const Pb = DEEP.P[x], js = DEEP.S.map((J, j) => [J, j]).filter(([J]) => J.pub === Pb.n).sort((a, b) => (b[0].h || 0) - (a[0].h || 0)).slice(0, 12);
@@ -936,7 +937,12 @@ function applyHashV() {
   }).catch(() => {});
   return true;
 }
-addEventListener('hashchange', () => { if (location.hash.startsWith('#v=')) applyHash(); });
+addEventListener('hashchange', () => {
+  if (location.hash.startsWith('#v=')) return applyHash();
+  // short links ('#s=t123') also work when the atlas is already open, not only on a fresh load
+  const k = (location.hash.match(/^#s=([tsk]\d+)$/) || [])[1];
+  if (k && (layers.topics.byKey.has(k) || layers.universe?.byKey.has(k) || layers.keywords?.byKey.has(k))) goKey(k);
+});
 function openShare() {
   hideWelcome(); const pop = $('#sharepop'), r = $('#bshare').getBoundingClientRect();
   $('#sharelink').value = shareURL(); $('#sharemsg').textContent = 'The link keeps the view, zoom, camera angle, colours, filters, year and selection. Images are drawn at the zoom you see.';
