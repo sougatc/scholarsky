@@ -191,9 +191,10 @@ a{color:inherit}
 .tags .tg{border:1px dashed var(--hair);border-radius:7px;padding:5px 9px;font-size:13px;color:var(--dim);display:inline-flex;align-items:center}
 .tags button{border:1px solid var(--hair);background:none;border-radius:7px;padding:5px 9px;font-size:13px;min-height:32px;transition:background .2s,border-color .2s}
 @media (hover:hover){.tags button:hover{background:var(--faint);border-color:color-mix(in oklab,var(--ink) 30%,transparent)}}
-.nb button{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--hair);background:none;padding:9px 2px;font-size:13px}
+.nb button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:3px 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--hair);background:none;padding:9px 2px;font-size:13px}
 @media (hover:hover){.nb button:hover{background:var(--faint)}}
-.nb button span:nth-child(2){color:var(--dim);font:500 13px var(--mono)}
+.nb button>span{min-width:0;overflow-wrap:break-word}
+.nb button span:nth-child(2){color:var(--dim);font:500 13px var(--mono);text-align:right;max-width:26ch}
 .nb .bar{grid-column:1/-1;height:2px;background:var(--faint);border-radius:2px;overflow:hidden}
 .nb .bar i{display:block;height:100%;background:color-mix(in oklab,var(--ink) 40%,transparent)}
 .verify{margin-top:22px;display:grid;gap:8px}

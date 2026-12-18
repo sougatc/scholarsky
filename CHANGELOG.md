@@ -2,6 +2,9 @@
 
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
+## 3.4.2 | 18-12-2026 | 18:47 IST
+- **No more overlapping text in keyword cards:** in "Topics where it is used most", long topic names and their subject names no longer run into each other. The subject name now wraps on its own line space (right-aligned, at most about 26 characters wide) and long words break instead of spilling. Checked on every card type at 1,400 and 390 px wide with an automatic overlap check.
+
 ## 3.4.1 | 18-12-2026 | 18:45 IST
 - **"Verify in OpenAlex" opens a readable page:** the verify links on topic, subject, field, keyword, journal, scholar and institution cards, and the retraction note's link, now open OpenAlex's own search page (the list of papers with a chart by year) instead of raw API data, which readers took for a broken link. The funder search link still opens the API.
 - **Short links work in an open atlas:** `#s=t123` style links (topics, subjects, keywords) now open their card when the atlas is already open in the tab, not only on a fresh load.
