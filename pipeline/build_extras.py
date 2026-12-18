@@ -126,6 +126,16 @@ def name_agrees(a, names):
     return False
 
 
+def name_score(a, names):
+    """Best word-set Jaccard between a and any of names, after dropping generic words."""
+    wa, best = words(a), 0.0
+    for b in names:
+        wb = words(b)
+        if wa and wb:
+            best = max(best, len(wa & wb) / len(wa | wb))
+    return best
+
+
 def openaire(deep, out, to_ror):
     """Ids only. A pid search by ROR also returns loosely related records (for CNRS it returned 14, the first a
     different lab), so a record counts only if it lists that exact ROR and its name agrees with OpenAlex's."""
@@ -137,15 +147,20 @@ def openaire(deep, out, to_ror):
             continue
         looked += 1
         want = 'https://ror.org/' + rid
+        # The same ROR can sit on several records (a system and its campuses, a sister lab), so take the record
+        # whose name is closest to OpenAlex's and keep it only if the names nearly coincide (Jaccard >= 0.75).
+        best, score = None, 0.0
         for r in d.get('results') or []:
             if not r['id'].startswith('openorgs'):
                 continue  # pending_org_ records are unreviewed duplicates
             if not any(p.get('scheme') == 'ROR' and p.get('value') == want for p in r.get('pids') or []):
                 continue
-            if name_agrees(names.get(oid), [r.get('legalName'), r.get('legalShortName')] + (r.get('alternativeNames') or [])):
-                out['I'].setdefault(oid, {'ror': rid})['oag'] = r['id']
-                ni += 1
-                break
+            sc = name_score(names.get(oid), [r.get('legalName'), r.get('legalShortName')] + (r.get('alternativeNames') or []))
+            if sc > score:
+                best, score = r, sc
+        if best and score >= 0.75:
+            out['I'].setdefault(oid, {'ror': rid})['oag'] = best['id']
+            ni += 1
     counts = []
     for s in deep['S']:
         if not s.get('issn'):
