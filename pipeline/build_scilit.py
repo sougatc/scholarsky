@@ -49,6 +49,12 @@ def name_match(openalex_name, scilit_name):
     return sum(1 for w in A if len(w) >= 3 and w in B) >= 2
 
 
+def page_id(rec, field):
+    """The id in Scilit's own page address (source_url or author_url), not the API's numeric id."""
+    m = re.fullmatch(r'https://www\.scilit\.com/(?:sources|scholars)/([0-9A-Za-z-]+)', rec.get(field) or '')
+    return m.group(1) if m else None
+
+
 def load(kind, key):
     f = os.path.join(CACHE, kind, key + '.json')
     if not os.path.exists(f):
@@ -82,9 +88,9 @@ def main():
             continue
         stats['S'][1] += 1
         hits = [x for x in d['data'] if k in (norm_issn(x.get('issn')), norm_issn(x.get('eissn')))]
-        best = next((x for x in hits if title_match(s['n'], x.get('title'))), None)
+        best = next((x for x in hits if title_match(s['n'], x.get('title')) and page_id(x, 'source_url')), None)
         if best:
-            links['S'][s['id']] = int(best['id'])
+            links['S'][s['id']] = page_id(best, 'source_url')
             stats['S'][2] += 1
         elif hits:
             stats['S'][3] += 1
@@ -105,9 +111,9 @@ def main():
             continue
         stats['A'][1] += 1
         hits = [x for x in d['data'] if norm_orcid(x.get('orcid')) == k]
-        best = next((x for x in hits if name_match(a['n'], x.get('full_name'))), None)
+        best = next((x for x in hits if name_match(a['n'], x.get('full_name')) and page_id(x, 'author_url')), None)
         if best:
-            links['A'][a['id']] = int(best['id'])
+            links['A'][a['id']] = page_id(best, 'author_url')
             stats['A'][2] += 1
         elif hits:
             stats['A'][3] += 1
