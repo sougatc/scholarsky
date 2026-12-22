@@ -28,8 +28,9 @@ def norm_orcid(s):
 
 
 def words(s):
-    s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
-    return [w for w in re.findall(r'[a-z0-9]+', s) if w not in {'the', 'of', 'and', 'for', 'in', 'on', 'a', 'an', 'de', 'la', 'le', 'des', 'du', 'et', 'journal'}]
+    """Lower-case words without accents, in any script (Cyrillic, Arabic and Chinese titles too)."""
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s or '') if not unicodedata.combining(c)).casefold()
+    return [w for w in re.findall(r'[^\W_]+', s) if w not in {'the', 'of', 'and', 'for', 'in', 'on', 'a', 'an', 'de', 'la', 'le', 'des', 'du', 'et', 'journal'}]
 
 
 def title_match(a, b):
