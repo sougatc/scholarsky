@@ -2,6 +2,12 @@
 
 ScholarSky's own versions. The curios-stuff.org site has its own version numbers; the site release that carries each tool version is noted. Times are IST.
 
+## 3.4.3 | 23-12-2026 | 06:05 IST
+- **"Check in Scilit" links are on:** 5,840 journal cards and 10,567 scholar cards now link to the same record on [Scilit](https://www.scilit.com) (run by MDPI). `data/scilit-links.json` holds Scilit page ids only: no Scilit figures are shown, and none are used in any number, list, order or score. map.json, deep.json, cuts.json, the API and the MCP server are unchanged.
+- **How they were matched:** all 7,934 journals with an ISSN and all 10,880 scholars with an ORCID were looked up on 22 and 23 December 2026. A link is kept only when the identifier matches exactly and the name agrees. 191 journals and 219 scholars whose names did not clearly agree (often a translated or transliterated name) carry no link.
+- **Links use Scilit's own page addresses** (`source_url` and `author_url` from its API) instead of its internal numeric ids.
+- **Names are compared in any script,** so titles in Cyrillic, Arabic, Chinese or Korean are no longer dropped when they are the same on both sides. The offline test covers this.
+
 ## 3.4.2 | 18-12-2026 | 18:47 IST
 - **No more overlapping text in keyword cards:** in "Topics where it is used most", long topic names and their subject names no longer run into each other. The subject name now wraps on its own line space (right-aligned, at most about 26 characters wide) and long words break instead of spilling. Checked on every card type at 1,400 and 390 px wide with an automatic overlap check.
 

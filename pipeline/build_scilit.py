@@ -13,7 +13,7 @@
 
 Scilit asks that any public use of its data credits it; the card links say "Scilit".
 """
-import os, json, csv, re, unicodedata
+import os, json, csv, re, unicodedata, datetime
 
 CACHE = 'work/cache-scilit'
 
@@ -61,6 +61,14 @@ def load(kind, key):
     if not os.path.exists(f):
         return None
     return json.load(open(f))
+
+
+def pulled_on():
+    """Date (IST) of the newest cached Scilit answer."""
+    t = max((e.stat().st_mtime for k in ('sources', 'scholars') if os.path.isdir(os.path.join(CACHE, k))
+             for e in os.scandir(os.path.join(CACHE, k))), default=0)
+    d = datetime.datetime.fromtimestamp(t, datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    return f"{d.day} {d.strftime('%b %Y')}"
 
 
 def ratio(a, b):
@@ -127,7 +135,7 @@ def main():
                          'check' if (not best or flag(rh) or flag(rw)) else ''])
 
     out = {'source': 'Scilit (scilit.com, run by MDPI): page ids only, matched by ISSN and ORCID',
-           'pulled': deep.get('pulled'), 'S': links['S'], 'A': links['A']}
+           'pulled': pulled_on(), 'S': links['S'], 'A': links['A']}
     with open('data/scilit-links.json', 'w') as fh:
         json.dump(out, fh, separators=(',', ':'), sort_keys=True)
 
