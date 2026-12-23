@@ -13,7 +13,7 @@
 
 Scilit asks that any public use of its data credits it; the card links say "Scilit".
 """
-import os, json, csv, re, unicodedata
+import os, json, csv, re, unicodedata, datetime
 
 CACHE = 'work/cache-scilit'
 
@@ -28,8 +28,9 @@ def norm_orcid(s):
 
 
 def words(s):
-    s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
-    return [w for w in re.findall(r'[a-z0-9]+', s) if w not in {'the', 'of', 'and', 'for', 'in', 'on', 'a', 'an', 'de', 'la', 'le', 'des', 'du', 'et', 'journal'}]
+    """Lower-case words without accents, in any script (Cyrillic, Arabic and Chinese titles too)."""
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s or '') if not unicodedata.combining(c)).casefold().replace('ı', 'i')  # Turkish dotless i
+    return [w for w in re.findall(r'[^\W_]+', s) if w not in {'the', 'of', 'and', 'for', 'in', 'on', 'a', 'an', 'de', 'la', 'le', 'des', 'du', 'et', 'journal'}]
 
 
 def title_match(a, b):
@@ -49,11 +50,25 @@ def name_match(openalex_name, scilit_name):
     return sum(1 for w in A if len(w) >= 3 and w in B) >= 2
 
 
+def page_id(rec, field):
+    """The id in Scilit's own page address (source_url or author_url), not the API's numeric id."""
+    m = re.fullmatch(r'https://www\.scilit\.com/(?:sources|scholars)/([0-9A-Za-z-]+)', rec.get(field) or '')
+    return m.group(1) if m else None
+
+
 def load(kind, key):
     f = os.path.join(CACHE, kind, key + '.json')
     if not os.path.exists(f):
         return None
     return json.load(open(f))
+
+
+def pulled_on():
+    """Date (IST) of the newest cached Scilit answer."""
+    t = max((e.stat().st_mtime for k in ('sources', 'scholars') if os.path.isdir(os.path.join(CACHE, k))
+             for e in os.scandir(os.path.join(CACHE, k))), default=0)
+    d = datetime.datetime.fromtimestamp(t, datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    return f"{d.day} {d.strftime('%b %Y')}"
 
 
 def ratio(a, b):
@@ -82,9 +97,9 @@ def main():
             continue
         stats['S'][1] += 1
         hits = [x for x in d['data'] if k in (norm_issn(x.get('issn')), norm_issn(x.get('eissn')))]
-        best = next((x for x in hits if title_match(s['n'], x.get('title'))), None)
+        best = next((x for x in hits if title_match(s['n'], x.get('title')) and page_id(x, 'source_url')), None)
         if best:
-            links['S'][s['id']] = int(best['id'])
+            links['S'][s['id']] = page_id(best, 'source_url')
             stats['S'][2] += 1
         elif hits:
             stats['S'][3] += 1
@@ -105,9 +120,9 @@ def main():
             continue
         stats['A'][1] += 1
         hits = [x for x in d['data'] if norm_orcid(x.get('orcid')) == k]
-        best = next((x for x in hits if name_match(a['n'], x.get('full_name'))), None)
+        best = next((x for x in hits if name_match(a['n'], x.get('full_name')) and page_id(x, 'author_url')), None)
         if best:
-            links['A'][a['id']] = int(best['id'])
+            links['A'][a['id']] = page_id(best, 'author_url')
             stats['A'][2] += 1
         elif hits:
             stats['A'][3] += 1
@@ -120,7 +135,7 @@ def main():
                          'check' if (not best or flag(rh) or flag(rw)) else ''])
 
     out = {'source': 'Scilit (scilit.com, run by MDPI): page ids only, matched by ISSN and ORCID',
-           'pulled': deep.get('pulled'), 'S': links['S'], 'A': links['A']}
+           'pulled': pulled_on(), 'S': links['S'], 'A': links['A']}
     with open('data/scilit-links.json', 'w') as fh:
         json.dump(out, fh, separators=(',', ':'), sort_keys=True)
 

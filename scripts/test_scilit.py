@@ -16,6 +16,7 @@ DEEP = {
         {'id': 'S1', 'n': 'Journal of Peace Research', 'issn': '0022-3433', 'h': 120, 'w': 3000, 'ci': 90000},
         {'id': 'S2', 'n': 'Ethnic and Racial Studies', 'issn': '0141-9870', 'h': 110, 'w': 5000, 'ci': 80000},
         {'id': 'S3', 'n': 'Some Journal With No ISSN', 'issn': '', 'h': 5, 'w': 10, 'ci': 10},
+        {'id': 'S5', 'n': 'Налоги и налогообложение', 'issn': '1812-8688', 'h': 12, 'w': 975, 'ci': 30},
         {'id': 'S4', 'n': 'Not In Scilit Review', 'issn': '1234-5678', 'h': 5, 'w': 10, 'ci': 10},
     ],
     'A': [
@@ -26,15 +27,16 @@ DEEP = {
     'I': [], 'P': [], 'g': {'t': {}, 's': {}},
 }
 SOURCES = {
-    '00223433': [{'id': 18422, 'title': 'Journal of Peace Research', 'issn': '00223433', 'eissn': '14603578', 'total_citations_edy': 95000}],
-    '01419870': [{'id': 555, 'title': 'Ethnic & Racial Studies', 'issn': '', 'eissn': '01419870', 'total_citations_edy': 300000}],
+    '00223433': [{'id': 18422, 'source_url': 'https://www.scilit.com/sources/019f18422', 'title': 'Journal of Peace Research', 'issn': '00223433', 'eissn': '14603578', 'total_citations_edy': 95000}],
+    '01419870': [{'id': 555, 'source_url': 'https://www.scilit.com/sources/019f555', 'title': 'Ethnic & Racial Studies', 'issn': '', 'eissn': '01419870', 'total_citations_edy': 300000}],
 }
+SOURCES['18128688'] = [{'id': 85965, 'source_url': 'https://www.scilit.com/sources/019f85965', 'title': 'НАЛОГИ и налогообложение', 'issn': '18128688', 'eissn': '', 'total_citations_edy': 29}]
 SCHOLARS = {
-    '0000-0002-0799-1332': [{'id': 177, 'full_name': 'T. K. Perttula', 'orcid': '0000-0002-0799-1332', 'h_index': 22, 'total_publications': 2500}],
+    '0000-0002-0799-1332': [{'id': 177, 'author_url': 'https://www.scilit.com/scholars/019f177', 'full_name': 'T. K. Perttula', 'orcid': '0000-0002-0799-1332', 'h_index': 22, 'total_publications': 2500}],
     # Same ORCID but a different person: must not be linked.
-    '0000-0001-1111-2222': [{'id': 999, 'full_name': 'John Smith', 'orcid': '0000-0001-1111-2222', 'h_index': 5, 'total_publications': 20}],
+    '0000-0001-1111-2222': [{'id': 999, 'author_url': 'https://www.scilit.com/scholars/019f999', 'full_name': 'John Smith', 'orcid': '0000-0001-1111-2222', 'h_index': 5, 'total_publications': 20}],
 }
-LIMIT = [3]   # answer 402 after this many requests, to test the stop and resume
+LIMIT = [4]   # answer 402 after this many requests, to test the stop and resume
 SEEN = []
 
 
@@ -93,7 +95,7 @@ try:
     json.dump(DEEP, open(os.path.join(tmp, 'data', 'deep.json'), 'w'))
 
     out = run(tmp, 'pull_scilit.py', {'DRY_RUN': '1'})
-    check('5 lookups in all' in out and not SEEN, 'dry run counts 5 lookups and makes no calls')
+    check('6 lookups in all' in out and not SEEN, 'dry run counts 6 lookups and makes no calls')
 
     out = run(tmp, 'pull_scilit.py', {})
     check('Stopped: Scilit daily limit reached (402)' in out, 'stops cleanly on 402')
@@ -113,8 +115,8 @@ try:
 
     out = run(tmp, 'build_scilit.py', {})
     links = json.load(open(os.path.join(tmp, 'data', 'scilit-links.json')))
-    check(links['S'] == {'S1': 18422, 'S2': 555}, 'journals linked by ISSN or eISSN when the title agrees')
-    check(links['A'] == {'A1': 177}, 'scholar linked when the family name agrees; a different person on the same ORCID is not')
+    check(links['S'] == {'S1': '019f18422', 'S2': '019f555', 'S5': '019f85965'}, 'journals linked by ISSN or eISSN when the title agrees, in any script')
+    check(links['A'] == {'A1': '019f177'}, 'scholar linked when the family name agrees; a different person on the same ORCID is not')
     flat = json.dumps(links)
     check(all(w not in flat for w in ('citations', 'h_index', 'total_', 'title', 'full_name')), 'the links file holds ids only, no Scilit figures or names')
     rows = list(csv.DictReader(open(os.path.join(tmp, 'work', 'scilit-crosscheck.csv'))))
